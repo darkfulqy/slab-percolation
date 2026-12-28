@@ -1,0 +1,87 @@
+
+\subsection{Local uniqueness under arbitrary exterior wirings}
+We give the deduction as it distinguishes local uniqueness from
+mixing of bond marginals. For the classical concentric-shell argument see \cite[Section 6.2.3]{GPPS} and \cite[Section 1.3]{GKPP}.
+Here the paths must be internal even when the exterior is wired.
+
+\begin{corollary}\label{cor:local}
+Let $d\ge3$, let $q\ge2$ be an integer and $p>p_c$.
+For every fixed $0<\varepsilon<1$ and all large $n$, with probability
+at least $1-e^{-cn}$, a single cluster of the induced configuration
+in $\Lambda_n$ touches all its faces and every other cluster in
+$\Lambda_n$ has sup diameter less than $\varepsilon n$.
+The estimate is uniform over all boundary partitions.
+\end{corollary}
+\begin{proof}
+Fix $t=2L+1$ using Corollary~\ref{cor:questions}.
+In a cube of radius $s\ge L$, the probability of a crossing in
+any chosen direction is at least $1-\exp(-c_1s^{d-2})$.
+Indeed, pack at least $c_2 s^{d-2}$ disjoint copies of $S(L,s)$ along
+that direction and one other long direction, and apply domain comparison
+with the product of free laws. Each copy has a uniformly positive
+chance of a fixed point-to-point crossing. The bound also applies
+inside any larger domain.
+
+Take $R=\lfloor\varepsilon n/20\rfloor$.
+For a site $x\in\Lambda_n$ let $D_s=\Lambda_s(x)\cap\Lambda_n$.
+We claim that, except for an event of probability at most $e^{-c_3 n}$,
+all vertices of $D_R$ connected by internal paths to distance $3R$
+from $x$ belong to the same cluster in $\Lambda_n$.
+Fix two candidate vertices and reveal the internal bonds of $D_s$
+for successive radii spaced $t$ apart between $R$ and $2R$.
+Retain radii $s$ for which no face of $\Lambda_n$ has distance from
+$x$ in $[s,s+t)$. This loses at most $2d$ radii.
+
+Whenever both candidates still reach distance $s$ inside $D_s$,
+choose a reached point at distance $s$ in each of the two explored
+components. Each such point has a neighbour in $D_{s+t}\setminus D_s$.
+Uniformly in the revealed bonds, there is probability at least
+$\delta>0$ to open both outgoing edges and connect their outside
+endpoints inside that shell. To see this, the shell is the union of
+the available face strips of thickness $t$. In each coordinate at
+least one of the two signs is available, since $2R+t<n$.
+Every other side length of a strip is at least $s$, and strips in
+different coordinate directions intersect. In a strip of thickness
+$t$, two points connect with uniformly positive probability under
+free conditions. For a constructive bound, use translates of
+$S(L,L)$ for short moves and $S(L,\lfloor(s-1)/3\rfloor)$ for
+long moves. In the latter case the two long directions lie in the
+face, one along the move. We subdivide each coordinate move into a bounded number
+of pieces so its endpoints fit in such a translate. This is possible
+since the tangential side lengths are between $s$ and $2(s+t)+1$.
+At most three strips suffice, and domain comparison, the one-edge
+lower bound and FKG give $\delta$.
+
+If the candidates reach distance $3R$ but remain separate, at every
+retained step both reached the current boundary and the joining
+trial failed. Iterated conditioning gives a bound $(1-\delta)^{c_4 R/t}$
+for this event. Sum over pairs and then over all centres $x$.
+At each step the test uses only paths already exposed. Future
+success in reaching distance $3R$ is left unconditioned.
+
+Finally, with exponentially high probability each $D_R$ contains a
+point connected to distance $4R$ from $x$. For this statement place
+a cube of radius $3R$ with one corner at $x$ and extending into the
+box in available directions. A crossing of a narrow strip from the
+corner region is needed, so we specify the packing. In one long
+direction start at $x$ and travel $6R$ inward. In another use $6R$
+sites of inward span. Place disjoint slab boxes with these two spans
+and the remaining $d-2$ coordinates in the first $R/4$ sites of the
+inward intervals. In each box use the two endpoints at the same
+transverse coordinates, on the line at transverse distance at most
+$R/4$ from $x$. There are at least $c_5 R^{d-2}$ trials of uniformly
+positive probability under the product free law. Thus one may choose
+a path starting in $D_{R/4}$ and reaching distance $6R$ for every
+centre simultaneously, with the stated error. The chosen paths for
+two neighbouring centres both enter the inner box and reach distance
+$3R$ for either centre. They therefore all lie in one cluster.
+Any cluster of diameter at least $\varepsilon n$ must join it by the
+same argument centred at an endpoint. The initial crossing estimate
+applied to $\Lambda_n$ in each direction shows that this cluster meets
+every face.
+\end{proof}
+
+This gives the local uniqueness condition in
+\cite[Definition 1.1(2b)]{DG} for the parameters considered here.
+It does not establish the separate exponential weak-mixing condition
+in Definition 1.1(1) of that paper.

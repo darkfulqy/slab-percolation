@@ -1,0 +1,71 @@
+\subsection{Locality at the cubic lattice}
+There is no need to assume coordinate-periodic identifications.
+Here $p_c(G,q)$ uses the wired threshold. Local convergence of
+transitive graphs means eventual agreement of every fixed-radius
+rooted ball. Compare the Bernoulli results of \cite{MT,CMT}.
+
+\begin{corollary}\label{cor:geometry}
+Let $q\ge2$ and $d\ge2$ be integers. Let $G_n$ be infinite connected
+vertex-transitive graphs converging locally to the standard
+nearest-neighbour lattice $\Z^d$, with $p_c(G_n,q)<1$. Then
+\[
+ \lim_n p_c(G_n,q)=p_c(\Z^d,q).
+\]
+In particular this includes the cylinders
+$\Z^2\times(\Z/n\Z)^{d-2}$.
+\end{corollary}
+\begin{proof}
+The lower limit follows from \cite[Proposition 1]{DT}. We give
+the geometry for the upper limit. For every sufficiently large $n$,
+let $R=R_n\to\infty$ be radii of local agreement. By the lattice
+covering theorem \cite[Theorem 1]{BE}, there is a normal covering
+$\pi:\Z^d\to G_n$. On each radius-$R$ ball the covering is
+bijective onto the corresponding ball by path lifting and equality of
+cardinalities. On smaller balls it preserves the full induced graph.
+In particular no nonidentity deck transformation can displace a
+vertex by distance at most $R$.
+
+Automorphisms of the lattice are affine with signed permutation
+linear part, as can be seen by recognizing opposite edges at a
+vertex as the pairs which lie on no square. The normalizer $N$ of
+the deck group $\Gamma$ in this affine group acts transitively on
+lattice vertices. To see this, for any $x$ choose $g\in\mathrm{Aut}(G_n)$
+taking $\pi(0)$ to $\pi(x)$. The covers $g\pi$ and $\pi$ at $0$
+and $x$ induce a bijection of their stars preserving opposite pairs,
+hence a signed permutation. Choose the affine lattice isometry $T$
+with this linear part taking $0$ to $x$. The identity $\pi T=g\pi$ follows because
+agreement on a star propagates to every neighbouring star by the
+unique squares for transverse pairs and the opposite edge for the
+straight direction. This also shows $T\Gamma T^{-1}=\Gamma$.
+
+The subgroup of translations in $N$ has index at most $2^d d!$ in
+$N$, hence at most that many orbits on the vertices. Its vectors form
+a subgroup of $\Z^d$ of index $M\le2^d d!$, containing every $M e_i$.
+For an element of $\Gamma$ with linear part $A$, its commutator with
+translation by $M e_i$ is a deck translation with vector
+$M(A-I)e_i$. This has length at most $2M$. When $R>2M$, it must
+vanish for every $i$. Consequently the deck group consists entirely
+of translations. By normality of the covering we have
+$G_n=\Z^d/\Gamma$ as a graph.
+
+The rank $k$ of $\Gamma$ is at most $d-2$. Full rank would give a
+finite graph. In rank $d-1$ there is an integer height homomorphism
+on the quotient with finite fibres and bounded edge increments.
+Disjoint bounded-size edge cuts at separated heights then close with
+probability bounded below given all other edges, for any $p<1$.
+This rules out an infinite cluster by successive conditioning on both
+sides. For $k=0$ we are done, including the case $d=2$.
+
+Choose a $d\times k$ matrix whose columns span the real span of
+$\Gamma$ and a set $J$ of $k$ rows with maximal absolute determinant.
+Every other row is a linear combination of those rows with coefficients
+of absolute value at most one by Cramer's rule. Thus
+$\|v\|_\infty\le k\max_{i\in J}|v_i|$ for $v\in\Gamma$.
+Choose any two coordinates outside $J$. The slab with those two
+coordinates unbounded and all others in $[-L,L]$ embeds as a
+subgraph for $R>2dkL$, since any collision would give a nonzero deck vector of
+$\ell^1$ norm at most $2dkL$. For each $p>p_c(\Z^d,q)$
+Theorem~\ref{thm:slab} supplies such a fixed $L$ with percolation
+under the free slab measure. Domain comparison yields percolation
+in all sufficiently large $G_n$, proving the upper limit.
+\end{proof}

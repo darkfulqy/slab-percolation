@@ -1,0 +1,14 @@
+Lean (version 4.37.0, arm64-apple-darwin24.6.0, commit 8ace68f13a4e75a6379035dc8cb6366221ca8c1d, Release)
+59f98a63da89d05552d1143ca9b499f2b633dfddb4b7786af4d3c58fc1a07763  Transfer.lean
+Build passed
+replaying Transfer
+replaying Transfer
+Both olean replays passed
+Exporting 13 named statements with their dependencies
+ 75239443
+Lean default kernel accepts the solution
+Default kernel accepted the export
+Lean default kernel accepts the solution
+Paranoid kernel accepted the export
+checked 16221 declarations
+lean4lean accepted the export

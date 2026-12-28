@@ -1,0 +1,67 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,top=0.76in,bottom=0.76in,left=0.96in,right=0.96in]{geometry}
+\usepackage{amsmath,amssymb,microtype,xcolor}
+\definecolor{dark}{RGB}{24,68,91}
+\usepackage[colorlinks=true,urlcolor=dark]{hyperref}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\newcommand{\sub}[1]{\par\vspace{3pt}{\color{dark}\large\bfseries #1}\par\nobreak}
+\begin{document}
+{\small\sffamily\color{dark} RESEARCH DRAFT\hfill 27 DECEMBER 2026}\par
+{\color{dark}\rule{\linewidth}{0.6pt}}\par
+{\LARGE\bfseries Slab percolation at integer cluster weights}\par
+{\large A guide to the proof and its most sensitive steps}
+
+\sub{Claim}
+For nearest-neighbour random-cluster percolation on $\mathbb Z^d$,
+$d\ge3$, integer $q\ge2$, and $p>p_c(q,d)$, the manuscript claims
+that some finite $L$ and $a>0$ satisfy
+\[
+  \inf_{N\ge1}\min_{x\in S(L,N)}
+  \phi^{\rm free}_{S(L,N),p,q}(0\leftrightarrow x)\ge a,\qquad
+  S(L,N)=[-L,L]^{d-2}\times[-N,N]^2 .
+\]
+The range of interest is $q\ge3$. See
+\href{https://arxiv.org/abs/1707.07626}{Duminil-Copin and Tassion,
+Questions 5 and 6} and
+\href{https://arxiv.org/abs/2312.06831}{Severo, Theorem 1.3}.
+The claim is for free slabs and does not require periodic identification.
+
+\sub{The pressure gap}
+Mark two levels of a cylinder and favour different colours on them.
+Conditional on disconnection of the two sides, each side can gain at
+least the reward available in its own free outer slab. For the unrestricted system, a small
+perturbation selects a common ordered colour for the interior window
+means used to estimate the pressure. At parameters with a unique
+bulk bond law, put $\theta=\phi(0\leftrightarrow\infty)$.
+A preferred coordinate has mean $\alpha=(1-\theta)/q+\theta$ and
+another has mean $\gamma=(1-\theta)/q$. The first-order gap is
+$2\alpha-(\alpha+\gamma)=\theta$. Monotonicity is used at the end
+to pass to every supercritical parameter.
+
+\sub{Where three dimensions enter}
+The two-dimensional horizontal Green sum grows like $\log m$.
+On a smaller cylinder penalize the squared norm of the centred spin
+average on a vertical segment. Conditional Jensen in the reference
+colouring law yields an exponential moment of a decreasing connectivity
+observable. Entropy transfers it to the large cylinder. Choose the
+window length $k=\lceil(\log m)^{3/2}\rceil$, penalty $u=k^{-1/4}$
+and total reward $h=(\log m)^{-1/2}$. Both $h/u$ and $(\log m)/k$
+vanish. The cost per area of disconnection is at least $ch$ for
+sufficiently wide cylinders. A fixed additional amount of independent
+percolation recovers fixed aspect ratio and full surface order.
+
+\sub{Suggested checks}
+Read Lemmas 2.1, 3.1, 6.1, Proposition 6.2, Lemmas 7.1--7.2 and
+Section 8 in that order. Check especially how a box boundary partition
+enters the two-arm estimate, why the nonlinear penalty preserves the
+column infrared bound, and why the final merging probabilities are uniform
+under exterior wiring. Sections 10--11 on ordered ends are independent
+of the proof of the slab theorem.
+
+{\color{dark}\rule{\linewidth}{0.5pt}}\par
+{\small AI-generated research draft for independent review. Finite identities
+and inequalities have been checked separately. The full theorem has
+neither a machine-checked proof nor independent peer review.}
+\end{document}

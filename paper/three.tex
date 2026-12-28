@@ -1,0 +1,230 @@
+\section{A finite-scale argument in dimension three}\label{sec:three}
+
+In this section $d=3$, $D=2$. We keep the horizontal torus finite
+with side polynomial in the height.
+We average in the vertical direction on a logarithmic scale.
+The input needed for this averaging is a two-arm bound with an
+\emph{arbitrary} constant multiplying the logarithm.
+
+Our aim in this section is a statement about a short vertical
+segment in an auxiliary cylinder. We will need it for a perturbation
+that depends on an entire column and has a negative sign.
+
+\subsection{A local edge estimate}
+Here and below $\Lambda_R=[-R,R]^d\cap\Z^d$ is a cube.
+For fixed real $q>1$ there is a full-measure set of $p$ for which
+\begin{equation}\label{eq:edge}
+ \phiw_{\Lambda_R,p,q}(\omega_e)-\phif_{\Lambda_R,p,q}(\omega_e)
+     \le C(p,q,d)R^{-1/2}
+\end{equation}
+for every $R$ and every edge in $\Lambda_{R/2}$.
+Indeed let $s=\log(p/(1-p))$. The derivative in $s$ of the log ratio
+of wired to free partition functions on $\Lambda_r$ is the sum of the
+nonnegative edge differences. The log ratio belongs to
+$[-|\partial\Lambda_r|\log q,0]$ by component counting.
+For each fixed edge direction all its differences in $\Lambda_r$
+dominate the central difference in a translate of $\Lambda_{3r}$,
+by domain comparison. Integrating, the central difference at radius
+$3r$ has integral $O(1/r)$. Markov's inequality and Borel--Cantelli
+on dyadic $r$, followed by monotonicity in the radius, give the
+central bound. Use a centred subbox for the general edge. The smooth
+change of variables preserves null sets.
+
+Fix henceforth a regular supercritical $p$ satisfying \eqref{eq:edge}.
+For $x,y\in\Lambda_R$ let $T_R(x,y)$ be the event that $x$ and $y$
+belong to different clusters, both meeting $\partial\Lambda_R$.
+Clusters here include the identifications of a specified boundary
+partition $\xi$.
+
+\begin{lemma}\label{lem:twoarms}
+For every fixed $K<\infty$,
+\[
+ \sup_{\xi}\ \sup_{x,y\in\Lambda_{K\log R}}
+        \phi^{\xi}_{\Lambda_R,p,q}(T_R(x,y))
+       \le R^{-1/2+o(1)} .
+\]
+\end{lemma}
+\begin{proof}
+Write $r_p=p/(p+q(1-p))<p$. For a neighbouring pair $u,v$ let
+$e=uv$. The conditional open probability is $r_p$ or $p$ according to
+connectivity off $e$. On $T_R(u,v)$ the edge is closed and the two
+conditional probabilities with boundary conditions $\xi$ and wired,
+evaluated on the same other edges, differ by $p-r_p$.
+By monotonicity of the wired conditional probability and of the bond
+measure in the wiring,
+\[
+ (p-r_p)\phi^\xi(T_R(u,v))
+     \le \phiw(\omega_e)-\phi^\xi(\omega_e)
+     \le \phiw(\omega_e)-\phif(\omega_e).
+\]
+Thus \eqref{eq:edge} gives the assertion for neighbours.
+
+Choose any integer step size $k$. For each coordinate step of length
+at most $k$, the infinite-volume probability of connection is at least
+$\theta^2$ by uniqueness of the infinite cluster and FKG. There is a
+fixed $M=M(k)\ge k$ such that free connection in the radius-$M$ cube
+about the initial point has probability at least $\theta^2/2$ for all
+these steps. This uses only convergence at finitely many displacements.
+
+Expose the entire $\xi$-cluster $Y$ of $y$, including the closed
+edges to its complement. We need only consider $Y$ hitting the
+boundary and missing $x$. The remaining law is random-cluster on
+the complement with the remaining identifications. Follow a fixed
+coordinate path of steps of size at most $k$ from $x$ to $y$, using
+at most $\|x-y\|_1/k+d$ steps. Stop at the first step vertex whose
+radius-$M$ cube meets $Y$. For each preceding step require the two
+step vertices to connect within the corresponding cube. These cubes
+avoid $Y$. From the stopping vertex take a shortest path to $Y$ and
+require its edges open except for the last one. Its length is at most
+$dM$. All these requirements involve the complement of $Y$ and are
+increasing. Conditionally on $x$ reaching the boundary of the original box
+in this complement, FKG and domain comparison lower bound the
+probability of their intersection by
+\[
+   r_p^{dM}(\theta^2/2)^{\|x-y\|_1/k+d}.
+\]
+On success the last edge has endpoints in two distinct
+boundary-reaching clusters. It is closed because it is incident to $Y$.
+It lies in $\Lambda_{K\log R+dM+2}$ for large $R$. A union bound over
+edges there, followed by integration over $Y$, bounds
+$\phi^\xi(T_R(x,y))$ by $O_k((\log R)^d R^{-1/2})$
+divided by the preceding display. The additional power of $R$ can
+be made arbitrarily small by choosing $k$ large, before sending $R$
+to infinity. This proves the lemma.
+\end{proof}
+
+\subsection{A quantitative version of colour selection}
+Here we again assume integer $q\ge2$. For a column potential $V$ let
+$\mu_V$ be the finite-torus Potts law with $\sum_x V(S_x)$ added
+to its exponent. Linear perturbations are identified with functions
+$S\mapsto\Delta H\cdot S$.
+
+\begin{proposition}\label{prop:local-column}
+Let $m\to\infty$, with at most $7m$ layers and even horizontal
+side in $[m^3,3m^3]$. For every potential $\|V_0\|_\infty\le
+2m^{-1/4}$ there is a linear perturbation with each coefficient
+of modulus at most $m^{-3}$ satisfying \eqref{eq:zeromode} below.
+For any such perturbations and any interval of at least $m$ levels at
+distance at least $m/3$ from both ends, the one-point colour vectors
+under $\mu_{V_0+\Delta H}$ are uniformly $o(1)$ from a common $m^a$.
+\end{proposition}
+\begin{proof}
+Use a torus of even horizontal side $L_m\in[m^3,3m^3]$,
+area $A=L_m^2$ and an interval $I$ of at most $7m$ levels.
+Add to the zero-field spin exponent a term
+$\sum_{x\in\T_{L_m}} V(S_x)$, where the same, possibly nonlinear,
+function $V$ is used at every column, with
+$\|V\|_\infty\le 3m^{-1/4}$. Given the spins, sample bonds
+by the usual independent rule. The joint density relative to the
+unperturbed law is at most $\exp(2A\|V\|_\infty)$. Set
+$h=m^{-1/4}$. We consider intervals of at least $m$ levels, each at distance at least $m/3$ from the ends.
+The statements below are uniform in such levels.
+
+For any fixed $K$, take two points $x,y$ of the same column separated
+by at most $K\log m$. Put $X_x=e_{\sigma_x}-q^{-1}\one$.
+We claim
+\begin{align}
+ \E X_x\cdot X_y&\ge(1-1/q)\theta^2-o(1),\label{eq:pair3}\\
+ \PP(\sigma_x=c)&\ge(1-\theta)/q-o(1)\quad\text{for each }c.
+ \label{eq:marg3}
+\end{align}
+Here all probabilities use the column potential $V$.
+To see this, choose $R=\lfloor m^{1/40}\rfloor$ and
+$r=\lfloor R^{1/10}\rfloor$ about $x$.
+By the proof of Lemma~\ref{lem:entropy}, the probability of any
+increasing event in the $R$-cube differs from the interval of
+free and wired probabilities by at most $O(R\sqrt h)$, since
+there are at least $c(L_m/R)^2$ translates.
+On the $r$-cube this interval has width at most $O(r^3 R^{-1/2})$
+by a monotone coupling and \eqref{eq:edge}.
+Consequently all increasing events in the small cube have their
+bulk probabilities up to $o(1)$.
+
+Use a third radius $s=\lfloor r^{1/10}\rfloor$. Let $B$ be the
+event that both sites reach the $s$-cube boundary inside that cube
+and $C$ the event of internal connection in the $r$-cube.
+By another use of \eqref{eq:edge} the free $r$-cube and bulk
+probabilities of $B$ differ by $O(s^3r^{-1/2})=o(1)$.
+Under the free $r$-cube measure, $B\setminus C$ has probability
+$o(1)$. To check this, condition on the edges outside the internal edges of the
+$s$-cube and apply Lemma~\ref{lem:twoarms} with the boundary partition
+they induce. The separation is at most a fixed multiple of $\log s$.
+In this argument the connections through the induced partition
+count precisely as paths in the $r$-cube.
+
+Both $B$ and $B\cap C$ are increasing. Comparing each separately,
+and using that bulk dominates the free $r$-cube, gives in the tilted law
+\[
+ \PP(B\setminus C)\le
+ \phi_{p,q}(B)-\phif_{\Lambda_r,p,q}(B\cap C)+o(1)=o(1).
+\]
+Also $\PP(B)\ge\theta^2-o(1)$ by FKG in the bulk.
+Given all bonds, the law of the component colours has density
+proportional to $\exp(\sum_x V(S_x))$ relative to independent uniform
+colours. They need not remain independent. However, recolouring a
+component contained in the $s$-cube affects at most $(2s+1)^2$ columns.
+Even conditional on all other colours, its conditional probabilities
+have pairwise ratios at most $\exp(2(2s+1)^2\|V\|_\infty)=1+o(1)$.
+On $C$ the inner product is $1-1/q$. Off $B\cup C$, either the
+sites are connected elsewhere, or at least one cluster has this
+asymptotically uniform law. This proves \eqref{eq:pair3}.
+The probability that $x$ reaches the $s$-cube boundary is
+$\theta+o(1)$ by the increasing-event comparison and continuity
+from above. This proves \eqref{eq:marg3}.
+
+We next control the horizontal zero mode. Given any column potential
+$V_0$ with $\|V_0\|_\infty\le2h$, add a linear perturbation
+$\Delta H\cdot S$ with each scalar coefficient in $[-m^{-3},m^{-3}]$. One may choose a perturbation with
+\begin{equation}\label{eq:zeromode}
+ \sum_{z,c}\Var\left(A^{-1}\sum_{x\in\T_{L_m}}
+                 \one_{\sigma_{x,z}=c}\right)=O(m^{-2}).
+\end{equation}
+Indeed each variance is $A^{-1}$ times the corresponding diagonal
+second derivative of the pressure as a function of the linear perturbation. The first derivative lies in
+$[0,1]$, so uniform averaging of the perturbation over the product
+box bounds the sum by $O(m^4/A)$. The added potential has sup norm
+$O(m^{-2})=o(h)$. The resulting potential satisfies the required norm
+bound for large $m$.
+
+For a vertical interval $W$ of length $k=\lceil K\log m\rceil$ in
+the bulk let $Y=k^{-1}\sum_{z\in W} X_{(0,z)}$. The finite-torus
+calculation in Lemma~\ref{lem:infrared}, now in dimension two,
+and \eqref{eq:zeromode} give
+\[
+ \E|Y-\E Y|^2\le C(q,b)\frac{\log L_m}{k}+O(m^{-2}).
+\]
+Indeed the nonzero-mode Green sum is $O(\log L_m)$ and the squared
+norm of the test on the column is $1/k$ for each colour.
+The zero mode is orthogonal to the remainder by horizontal invariance.
+By \eqref{eq:pair3}, $\E|Y|^2\ge(1-1/q)\theta^2-o(1)$.
+By \eqref{eq:marg3}, $\E Y$ lies within $o(1)$ of
+the simplex with vertices $v_c=\theta(e_c-q^{-1}\one)$.
+Indeed the component bounds say that after undoing centring each
+coordinate is at least $\gamma-o(1)$, and these coordinates sum
+to one. On the exact simplex the identity
+\[
+ \rho-\Big|\sum_c t_c v_c\Big|^2
+   =\theta^2\Big(1-\sum_c t_c^2\Big),\quad
+ t_c\ge0,\quad \sum_c t_c=1,\quad \rho=(1-1/q)\theta^2
+\]
+shows that only vertices maximize the squared norm.
+Consequently, given any tolerance, by first choosing $K$ large and
+then $m$ large, $\E Y$ is within that tolerance of one vertex.
+Consecutive windows have means at distance at most $2/k$, so the same
+vertex works throughout the interval of bulk levels. In fact the
+single-level means converge uniformly to this vertex up to arbitrarily
+small error. To see this, for $z\in W$,
+\[
+ \E X_{(0,z)}\cdot\E Y
+ \ge (1-1/q)\theta^2-o(1)-O(K^{-1/2}),
+\]
+by \eqref{eq:pair3} and Cauchy--Schwarz. The linear functional
+$w\mapsto w\cdot v_c$ is uniquely maximized at $v_c$ on the simplex.
+The choice in \eqref{eq:zeromode} is independent of $K$.
+Thus the conclusion of Proposition~\ref{prop:selection} holds for
+the perturbed mean colour vectors on any interval of the indicated
+bulk levels. More explicitly, for any sequence of such potentials
+and any linear perturbations satisfying \eqref{eq:zeromode} and the
+size constraint, all the one-point means on that interval are
+$o(1)$ from a common $m^a$ (the label may depend on $m$).
+\end{proof}

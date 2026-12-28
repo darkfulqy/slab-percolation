@@ -1,0 +1,216 @@
+\section{From a logarithmic loss to a fixed slab}\label{sec:gluing}
+
+We adapt the sprinkling and renormalization argument of
+Severo \cite[Section 2]{Sev}, based on Benjamini and Tassion
+\cite{BT}. There are two scale issues. The covering radius must
+be smaller than a logarithm even after dividing the sprinkling into
+rounds. Also the box in which the estimates are uniform over exterior
+conditions is now larger than the merging scale by a growing factor.
+We absorb this factor before passing to the two-dimensional site process.
+
+Fix $p_c<p<p'<1$ in any dimension $d\ge3$. Sample $\omega$ at $p$ and,
+independently, Bernoulli bonds $\gamma$ of parameter $\epsilon>0$,
+small enough that the model at $p'$ dominates $\omega\cup\gamma$ on
+every finite graph with free boundary \cite[Lemma 2.5]{Sev}.
+For clarity, reveal edges one at a time. With identical past
+states the increase of the next conditional probability is at least
+$(p'-p)/q$. Indeed, differentiation in the common parameter gives the sum
+of covariances with the remaining bonds divided by $p(1-p)$,
+and the diagonal term alone gives a lower bound $1/q$ on the
+derivative. This uses FKG and the single-edge bounds. An ordered
+past only increases the comparison probability. Hence common uniforms
+couple the upper law above the lower law with an independent sprinkling
+of any parameter $\epsilon\le(p'-p)/q$ (sample the lower bond and
+sprinkle independently first, then fill any remaining upper probability).
+We use paths of actual open edges only, including when conditioning
+on exterior configurations.
+
+\subsection{A covering by long paths}
+Take a large integer $m$ divisible by $40$ and put
+\[
+ r=m/20,\qquad \ell=\lceil(\log m)^{7/8}\rceil,\qquad
+ L=\lceil m\log m\rceil .
+\]
+In $R(L,3m)$ cover $B_L\times\{0\}$ by $O((L/\ell)^{d-1})$ cubes of
+radius $\ell$ centred on the middle level. Every crossing in
+$R(L,m)$ yields, for some covering cube, an arm from it to distance
+$m$ from its centre. FKG for the decreasing absence events and
+Propositions~\ref{prop:high} and~\ref{prop:log} imply that at least one cube has absence
+probability at most $\exp(-c\ell^2/\sqrt{\log m})$. Enlarge the
+domain to the cube of radius $4L$ about that centre, then translate.
+For every $x$ with $\Lambda_{4L}(x)$ inside the graph, even after
+conditioning on all exterior edges,
+\begin{equation}\label{eq:dense}
+ \PP\big(\Lambda_\ell(x)\nc\partial\Lambda_m(x)
+           \text{ inside }\Lambda_m(x)\big)
+ \le\exp\{-c(\log m)^{5/4}\}.
+\end{equation}
+Indeed the domain Markov property gives at least the free law on
+that cube. Use intersections with the initial rectangle for cubes near its
+sides. More explicitly, if $b_i$ are the absence probabilities in
+that rectangle, then $\prod_i b_i\le\PP(\mathcal D(L,m))$.
+With at most $C(L/\ell)^{d-1}$ factors this yields the bound above
+at some centre. Here and below constants in exponential bounds may
+decrease.
+
+\subsection{Merging}
+At a centre $x$ call the following event $G_x$.
+\begin{enumerate}
+\item In $\omega$ a path from $\Lambda_\ell(x)$ reaches
+$\partial\Lambda_{10r}(x)$ inside that box.
+\item All $\omega$-clusters of the induced box $\Lambda_{5r}(x)$
+meeting both $\Lambda_r(x)$ and $\partial\Lambda_{5r}(x)$ are joined
+in $\omega\cup\gamma$ inside $\Lambda_{5r}(x)$.
+\end{enumerate}
+\begin{lemma}\label{lem:merge}
+Conditionally on the exterior of $\Lambda_{5L}(x)$, the probability
+of $G_x^c$ is at most $\exp\{-c(\log m)^{5/4}\}$ for large $m$.
+\end{lemma}
+\begin{proof}
+Translate $x$ to the origin. Use \eqref{eq:dense} at all sites of
+$\Lambda_{3r}$ and take a union bound. Except for the indicated error,
+the first requirement holds, and every site of $\Lambda_{3r}$ is
+within sup distance $\ell$ of the union of the $\omega$-clusters
+meeting the boundary of $\Lambda_{5r}$. Indeed a path to distance
+$m$ must exit the latter box. Fix such an $\omega$ and call those
+boundary clusters the original clusters.
+
+Use $J=\lceil 10d\log_2 m\rceil$ independent sprinklings of parameter
+$\epsilon/J$. Their union is dominated by $\gamma$. After $i$ rounds
+group original clusters joined by the edges so far inside
+$\Lambda_{5r}$. The support of a group is just the union of its
+original clusters. Set $R_i=2r-\lfloor ir/J\rfloor$ and let $N_i$
+count the groups whose support meets $\Lambda_{R_i}$. We show with
+high probability that $N_{i+1}\le\max(1,N_i/2)$.
+
+Call an old group active if its support meets $\Lambda_{R_{i+1}}$.
+If at most one is active, the claim follows. Otherwise fix an active
+group and consider the union of the other groups counted in $N_i$.
+Both sides meet each shell $\partial\Lambda_s$ with
+$R_{i+1}+3\ell\le s\le R_i-3\ell$, since each active group contains
+an original crossing. Every shell site is within $\ell$ of at least
+one side, by the covering and the margin from $R_i$. Along a
+nearest-neighbour path on the connected shell between the two sides
+there must be consecutive sites assigned different sides, using the
+actual side at sites in the supports. Hence there is a path of at most
+$C\ell$ edges joining the supports among sites of radii between $s-\ell$ and $s+\ell$. For example use coordinate paths inside the two
+radius-$\ell$ cubes about these consecutive sites.
+Taking shells $10\ell$ apart gives at least $cr/(J\ell)$ disjoint
+trials. Conditional on the past, the chance that this active group
+does not join any other counted group in the next round is at most
+\[
+ \exp\left\{-\frac{cr}{J\ell}
+              (\epsilon/J)^{C\ell}\right\}
+ \le e^{-m^{1/2}},
+\]
+since $\ell\log J=o(\log m)$. Take a union bound over active groups.
+On success each new group counted by $N_{i+1}$ contains at least two
+old counted groups, since it contains an active one. This proves the
+claimed reduction. There are $O(m^{d-1})$ original clusters and $J$ rounds,
+so the final count is one except for a negligible additional error.
+\end{proof}
+
+\subsection{A fixed dependence range}
+Let $s=r/2$ and let $W$ be the smallest multiple of $s$ at least $L$.
+For a centre $x$ define a block to be good if $G_y$ holds for every
+$y\in x+s\Z^d$ with $\|y-x\|_\infty\le W$.
+The conditional probability of failure, even given the exterior of
+$\Lambda_{7W}(x)$, is at most
+\[
+ C(1+W/s)^d\exp\{-c(\log m)^{5/4}\}=o(1).
+\]
+For adjacent grid centres $y,y'$ a seed path from $y$ in the first
+requirement of $G_y$ crosses both merging boxes, since
+$\ell+s<r$ and $10r-s>5r$. Its initial pieces therefore belong to
+the respective families to be merged. A chain of good grid sites
+connects their seeds. Adjacent good blocks, with centres separated
+by $W$ along a coordinate, share grid sites and hence have connected
+seeds.
+
+\subsection{High-density estimates}
+Here is an elementary version of the final site comparison. On a
+rectangular grid of indices in $\Z^j$, $j\ge2$, suppose each site
+is bad with conditional probability at most $\eta$ given all statuses
+at sup distance at least $20$. Declare an edge usable if both its
+endpoints are good. For small enough $\eta$ the following hold.
+\begin{enumerate}
+\item In every square of $\Z^2$, two prescribed distinct sites
+are connected by usable edges with probability at least $1/2$.
+\item In a box in $\Z^j$ of side lengths between $N$ and $10N$,
+failure of a usable crossing in a prescribed direction has probability
+at most $\exp(-cN^{j-1})$ for all large $N$.
+\end{enumerate}
+We give the counting details because the dependence range must be
+independent of the original scale $m$. In either failure event take
+an inclusion-minimal separating cut $F$ of unusable edges in the full
+grid. Such a cut is connected for adjacency of edges lying in a common
+unit square. Indeed, for the crossing problem regard the two faces
+as terminal sets. No edge within either face belongs to a minimal
+separator, since a path using one such edge could start later or end
+earlier. Each terminal set thus stays connected after deletion.
+By minimality $F$ is the edge boundary of the component of the first
+terminal. It has even intersection with every unit square. So does
+each square-adjacency component of $F$. Unit squares generate the
+cycle space of the grid box (move paths one coordinate at a time
+across squares). Thus each such component is itself a cut, by assigning
+to a vertex the parity of intersections along a path from a fixed
+root. At least one separates the terminals, and minimality gives the
+claim.
+
+There are at most $C_j^k$ connected edge sets of size $k$ containing
+a fixed edge, by walking around a spanning tree in the bounded-degree
+adjacency graph. To make such a set unusable, choose one bad endpoint
+per edge, in at most $2^k$ ways. Of at least $k/(2j)$ distinct chosen
+sites one can greedily retain at least $k/(2j\cdot39^j)$ at pairwise
+sup distance at least $20$. The probability of all being bad is at
+most $\eta^{k/(2j\cdot39^j)}$ by successive conditioning.
+For a crossing, $k\ge N^{j-1}$ by the disjoint straight lines, and
+there are $O_j(N^j)$ possible root edges. For the two-site problem
+there are at most $C(k+1)^2$ possible roots. Indeed the bounding
+rectangle of a connected cut has diameter $O(k)$. If it spans the
+square in either direction the claim follows by counting all edges.
+Otherwise its complement in the square is connected (there is a free
+row and a free column), so the rectangle contains a terminal.
+Summing the geometric bounds proves both assertions.
+
+\subsection{Completion of the argument}
+Fix $m$ sufficiently large for these estimates. Use the slab
+$S(8W,N)$ of \eqref{eq:pchat}, with block centres
+$(0,\ldots,0,Wu_1,Wu_2)$ for $u\in[-n,n]^2\cap\Z^2$,
+$n=\lfloor(N-8W)/W\rfloor$. Suppose first $N\ge9W$.
+Given the statuses of all blocks at sup distance at least $20$ in
+the index grid, each block is good with conditional probability
+$1-o_m(1)$, uniformly in $N$. The distant statuses are measurable
+off its radius-$7W$ box. Thus any two centres are joined by a chain
+of good blocks with probability at least $1/2$. For coincident centres
+use just the event that this block is good.
+
+Every site of the slab is within $10W$ of one of the centres.
+For two given sites, require a good chain between the corresponding
+centres and require the sprinkling to fill the edges of the
+radius-$12W$ boxes at those centres intersected with the slab.
+The latter requirement costs a factor at least $\epsilon^{C W^d}$.
+The merging event need not increase in $\omega$. Instead condition
+on $\omega$. Existence of a good chain increases in the independent
+sprinkling, and the filling probability is independent of $\omega$.
+Thus FKG in the sprinkling alone gives the stated factor.
+The boxes intersected with the slab are connected and contain the
+required seeds. When $N<9W$ simply fill the whole slab, at uniformly
+positive cost for this fixed $W$. Stochastic domination by the $p'$
+law proves \eqref{eq:pchat} at $p'$. As $p'$ can be arbitrarily
+close to $p_c$, Theorem~\ref{thm:slab} follows. The reverse inequality
+is immediate from domain monotonicity and taking the target to infinity.
+
+Finally work in $R(H,3M)$ with $M=\lfloor H/2\rfloor$ and place
+block centres at $W u$ for
+\[
+ u\in [-\lfloor H/(2W)\rfloor,\lfloor H/(2W)\rfloor]^{d-1}
+      \times[-\lfloor 2M/W\rfloor,\lfloor2M/W\rfloor].
+\]
+For sufficiently large $H$ each enlarged box is contained in the
+domain. A good vertical crossing gives a path starting below $-M$
+and ending above $M$ within the lateral boundaries. Truncating its
+ends gives a crossing inside $R(H,M)$. The second high-density
+estimate and domination at $p'$ bound the probability of disconnection
+by $\exp(-c(H/W)^{d-1})$. Since $W$ is fixed, this proves
+Theorem~\ref{thm:cost} in all dimensions under consideration.

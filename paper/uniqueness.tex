@@ -1,0 +1,55 @@
+\appendix
+\section{Horizontal uniqueness with uniform insertion}\label{sec:pei}
+We record the bond case of Pei's argument \cite[Section 2]{Pei}.
+Let a bond law on $\Z^D\times\Z$ be horizontally invariant, with
+conditional opening probabilities at least $\eta>0$. Any horizontally
+invariant event agrees almost surely with an event off a given finite
+edge set. For a proof, approximate by cylinder events, translate the approximations
+away from the set and take a subsequence. Thus forcing a finite edge
+set open cannot change an invariant event of probability one under
+conditioning on that event. In particular there cannot be a finite
+number greater than one of infinite clusters with positive probability.
+Otherwise, on a positive-probability subevent they all meet a fixed box, and
+opening its internal edges merges them.
+
+Call a box a branch box if its internal edges are open and removing
+its vertices leaves at least three infinite pieces of its cluster.
+A family of $k$ disjoint branch boxes yields at least $k$ infinite
+components touching their union after it is removed. To see this,
+contract each box to a vertex and each adjacent component of the
+complement to a vertex. Mark the infinite components. In each connected
+part take a spanning tree and prune leaves outside the minimal tree
+spanning its marks. Each box separates at least three marked pieces,
+so has degree at least three in the pruned tree. Counting leaves gives
+the claim. Enlarging the removed set to a larger finite box leaves at
+least as many distinct infinite components adjacent to that box in the
+ambient lattice, since each original infinite component retains an
+infinite piece.
+
+If at least three infinite clusters occur with positive probability,
+opening a sufficiently large fixed box gives a branch box with positive
+probability. Tile a horizontal plate $W_R$ of fixed thickness by
+disjoint translates of that box. With $A_R$ its horizontal area,
+the expected number of infinite components of the complement adjacent
+to the plate is at least $cA_R$ for some $c>0$. Here and below
+components are taken in the random open subgraph. At two fixed levels
+$\pm h$ beyond the plate, all but $o(A_R)$ of these components
+must meet the two horizontal faces within a one-site enlargement of
+the footprint, since components escaping sideways use distinct sites of the
+lateral boundary, of size $O_h(R^{D-1})$.
+
+Tile the two faces up to $o(A_R)$ sites by cubes of fixed horizontal
+side $k$ with $4/k^D<c/2$. A cube meets at most $k^D$ components,
+so the expected number of cubes meeting at least three is at least
+$c A_R/(2k^D)-o(A_R)$. Forcing the internal edges of each such cube
+open makes it a branch box in the graph with the plate removed.
+More precisely, the event that it would be a branch box if opened
+depends only on the other edges, so the probability of being a branch
+box is at least $\eta^{D k^D}$ times the probability of meeting three
+components. This gives at least $c' A_R-o(A_R)$ branch boxes in
+expectation, with $c'>0$ independent of the chosen heights.
+Repeat at $J$ distinct pairs of levels. Applying the tree count to
+all these disjoint boxes in the graph without the plate gives an
+upper bound $2A_R+o(A_R)$ from the boundary of an enclosing prism
+of fixed height. Letting $R\to\infty$ and then $J\to\infty$ gives
+a contradiction.

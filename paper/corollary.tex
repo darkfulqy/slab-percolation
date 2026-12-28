@@ -1,0 +1,79 @@
+\begin{corollary}\label{cor:questions}
+For the parameters of Theorem~\ref{thm:slab}, let $2\le r<d$.
+For every $p>p_c$ there are $L$ and $c>0$ such that, for every
+$N\ge L$ and every $x,y$ in
+$Q_{L,N}=([-L,L]^{d-r}\times[-N,N]^r)\cap\Z^d$,
+\[
+ \phif_{Q_{L,N},p,q}(x\conn y)\ge c .
+\]
+In particular the critical probabilities of
+$\Z^r\times\{0,\ldots,n\}^{d-r}$ converge to $p_c(q,d)$.
+This gives the stated parameter range of Questions~5 and~6 of
+\cite{DT}.
+\end{corollary}
+\begin{proof}
+Take $L$ from \eqref{eq:pchat} at some parameter strictly between
+$p_c$ and $p$ and use monotonicity. The bound there holds between
+any two points of that slab box, with the constant squared, by
+connecting each to the centre and applying FKG. Move from $x$ to $y$
+one coordinate at a time. For each move choose a translate of
+$S(L,N)$ contained in $Q_{L,N}$, with two of the $r$ long directions
+as its long directions, including the changing direction if long.
+All short intervals can be chosen to contain both endpoints of the
+move. Domain comparison and FKG over at most $d$ moves give the claim.
+Sending $N$ to infinity yields percolation in the corresponding
+infinite slab by taking one target arbitrarily far away. For the
+reverse bound on the limiting free critical points use domain
+monotonicity. Free and wired thresholds on each fixed slab coincide. The usual pressure argument works with a fundamental cell of
+$(n+1)^{d-r}$ vertices and F{\o}lner boxes in the long directions.
+The log partition functions per cell have the same limit for
+free and wired ends, since their difference is of boundary order.
+At each differentiability point in log activity, the limiting mean
+open-edge counts per cell agree. Domination and translation invariance
+in the long directions imply equality of every edge marginal, hence
+of the laws by monotone coupling. Such parameters are dense.
+\end{proof}
+
+\begin{corollary}[Radius of a finite cluster]\label{cor:tail}
+For the same $d,q$ and every $p>p_c$, there exist positive $C,c$
+such that the origin cluster $\mathcal C(0)$ satisfies
+\[
+ \phi\big(0\conn\partial\Lambda_n,\ |\mathcal C(0)|<\infty\big)
+   \le C e^{-cn},
+ \qquad \Lambda_n=[-n,n]^d\cap\Z^d ,
+\]
+for the free and the wired measures.
+\end{corollary}
+\begin{proof}
+We give the exploration argument of \cite[Theorem 5.104]{GrBook}
+to clarify why no regularity qualification on $p$ is needed.
+By Corollary~\ref{cor:questions} at $r=d-1$, for some fixed
+thickness $t$ a vertex at the near face of a fresh infinite
+slab of thickness $t$ has probability at least $c_0>0$ to connect
+arbitrarily far inside it under free boundary conditions.
+The same lower bound holds for reaching distance $M$ in a finite
+subslab centred transversely at that vertex, of transverse radius
+$2M$, for all sufficiently large $M$. One may choose a target at
+transverse distance $2M$ and apply the finite-box conclusion directly.
+
+Work first in a very large finite cube. In one coordinate direction
+partition the positive half into successive disjoint slabs of
+thickness $t$. To locate the first entrance to each slab, explore all
+connections from $0$ in the strict lower half-space of its near face,
+then test the edges entering that face in a fixed order until the first
+success. Use that first successful endpoint as the entering vertex. Existence and location of the vertex depend only on edges
+outside the slab and all later slabs. If the cluster reaches level
+$n$, such vertices exist for $\lfloor n/t\rfloor$ slabs.
+If the cluster also avoids $\partial\Lambda_M$ for $M>n$, all
+these vertices lie inside $\Lambda_M$ and none has an internal
+connection to transverse distance $2M$ within its slab. Each of
+these requirements concerns only edges before the next slab.
+Condition on the previous requirements and on the entering vertex.
+The domain Markov property bounds the conditional chance of this
+failure by $1-c_0$, since the subslab is untouched and its free law
+is minimal. Take the ambient cube large enough to contain all the
+subslabs centred at possible vertices in $\Lambda_M$. Multiplying
+the bounds, passing to either thermodynamic limit for fixed $M,n$,
+then sending $M$ to infinity and summing over the $2d$ directions
+proves the claim.
+\end{proof}

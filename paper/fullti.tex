@@ -1,0 +1,43 @@
+
+\subsection{Fully invariant states in a homogeneous field}
+The entropy argument also answers the uniqueness question raised
+after Theorems III.3 and V.1 of Biskup, Borgs, Chayes and Koteck\'y
+\cite{BBCK} in the nearest-neighbour setting. It is useful to give
+the short argument separately, since a spin-induced bond marginal
+with a mixed boundary need not have finite energy.
+
+\begin{corollary}\label{cor:BBCK}
+For any $0<p<1$, any constant field vector $h\in\R^q$ and any
+translation-invariant nearest-neighbour Potts Gibbs state on $\Z^d$,
+the associated Edwards--Sokal bond marginal has conditional opening
+probabilities in $[p/(p+q(1-p)),p]$ almost surely. It has at most
+one infinite cluster.
+\end{corollary}
+\begin{proof}
+In a free finite box with the given field, a cluster of size $s$
+receives factor $w(s)=\sum_i e^{s h_i}$. The opening odds between
+distinct clusters of sizes $s,t$ are
+\[
+ \frac{p}{1-p}\frac{w(s+t)}{w(s)w(t)} .
+\]
+The fraction lies between $1/q$ and $1$ by the rearrangement inequality
+for the similarly ordered lists $(e^{s h_i})_i,(e^{t h_i})_i$.
+Within one cluster the odds are $p/(1-p)$.
+
+The restriction of the infinite state to a cube of side $N$, with
+its internal bonds, has relative entropy at most $O(N^{d-1})$
+with respect to the free law with the same field, by the boundary
+density bound used in \eqref{eq:surface-ent}. The same holds for
+the bond marginal. For an event $F$ on finitely many bonds other
+than $e$, take a positive density of disjoint translates of the
+window containing $e$ and $F$. The expectation of
+$\one_F(\omega_e-p/(p+q(1-p)))$ under the free law conditional on
+any preceding windows is nonnegative, by the finite-box bound.
+If this expectation under the infinite law were negative by a fixed
+amount, the entropy chain rule and Pinsker's inequality, as in
+Lemma~\ref{lem:entropy}, would give a lower bound of order $N^d$.
+Here the test takes values in an interval of length one.
+The upper bound follows by the same test with the inequalities
+reversed. Cylinder approximation proves the conditional assertion,
+and Burton--Keane \cite{BK} proves uniqueness.
+\end{proof}

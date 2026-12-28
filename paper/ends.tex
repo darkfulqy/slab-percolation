@@ -1,0 +1,212 @@
+\section{The two ends of a horizontally invariant Gibbs measure}\label{sec:ends}
+
+We return to the infinite lattice. In this section $q\ge2$ is an
+integer and $p_c<p<1$, with no regularity assumption. Write
+$\theta_{\rm f}=\phif_{p,q}(0\conn\infty)$ and define $\theta_{\rm w}$
+analogously. Both are positive by equality of the free and wired
+critical parameters. For a colour $a$ set
+\[
+ \mathcal I_a=\{q^{-1}\one+s(e_a-q^{-1}\one):
+                  \theta_{\rm f}\le s\le\theta_{\rm w}\}.
+\]
+These compact intervals in the probability simplex are pairwise
+disjoint. For a horizontally translation-invariant Potts Gibbs state
+$\nu$, write $m_z(\nu)$ for the one-point probability vector at height $z$
+and $T_z\nu$ for the state seen from height $z$. Use the ordinary
+Edwards--Sokal coupling and call a bond cluster infinite only if it is
+infinite in the lattice, without any boundary identification.
+
+\subsection{A surface-order entropy bound}
+We first prove a statement for \emph{every} horizontally invariant
+Potts Gibbs state, without any concentration hypothesis. For an edge
+$e=uv$ let
+\[
+ a_e=\PP(u,v\text{ are in infinite bond clusters of different colours}).
+\]
+\begin{lemma}\label{lem:entropy2}
+For each coordinate direction $i$,
+\[
+ \sum_{z\in\Z} a_{\{(0,z),(0,z)+e_i\}}^2\le C(b,q,d).
+\]
+In particular the bond marginal of every local limit of $T_z\nu$
+as $|z|\to\infty$ lies between the free and wired laws and has a
+unique infinite cluster almost surely.
+\end{lemma}
+\begin{proof}
+On the full joint configuration recolour every infinite cluster with
+one fixed colour, preserving all bonds and all finite-cluster colours.
+Denote the new law by $Q$. For a finite rectangular box $W$, compare
+the restriction of $Q$ to its spins and internal edges with the
+free joint law $P_W$. Before recolouring the density is at most
+$e^{b|\partial_E W|}$ by the spin specification and the common
+conditional bond law, where $\partial_E W$ denotes the crossing
+edges. The free joint weight depends on the bonds alone among
+compatible colourings. Only internal clusters meeting the inner vertex
+boundary $\partial W$ can change colour, so a given output has at most
+$q^{|\partial W|}$ possible restricted inputs. This counting argument
+applies even though the decision to recolour depends on the outside.
+It gives
+\begin{equation}\label{eq:surface-ent}
+ \mathsf H(Q_W\mid P_W)\le b|\partial_E W|+|\partial W|\log q.
+\end{equation}
+Under $P_W$, given the spins, the bonds are independent with parameters
+$p\one_{\sigma_u=\sigma_v}$. Use the chain rule, conditional
+subadditivity of entropy, Pinsker's inequality and Jensen's inequality
+to get
+\[
+ \mathsf H(Q_W\mid P_W)\ge
+ 2\sum_{e=uv\in E(W)}\big(Q(\omega_e=1)-p Q(\sigma_u=\sigma_v)\big)^2
+ =2p^2\sum_{e\in E(W)} a_e^2.
+\]
+For the equality, each finite cluster has independent uniform colour
+given the bonds and the infinite-cluster colours. Hence recolouring
+changes the probability of an equal-colour edge by exactly $a_e$.
+It does not change the open-edge probability.
+Apply \eqref{eq:surface-ent} to $B_R\times[-M,M]$, divide by $|B_R|$,
+let $R\to\infty$, then let $M\to\infty$. Horizontal invariance gives
+the asserted summability.
+
+Here one must account for the possibility that infinite clusters appear
+in a weak limit. For any cylinder event $F$ off $e$, under the original
+joint law,
+\begin{align*}
+ \PP(F,\omega_e=1)
+ &=v\PP(F,\omega_e=0,\sigma_u=\sigma_v)\\
+ &\ge (v/q)\big(\PP(F,\omega_e=0)-a_e\big),
+ \qquad v=p/(1-p).
+\end{align*}
+The equality uses independent bonds given spins. For the inequality,
+given all closed and open bonds, different clusters of which at least
+one is finite agree in colour with probability $1/q$.
+In a translated limit the error tends to zero. Thus the conditional
+probability to open any edge given all other bonds is at least
+$p/(p+q(1-p))$, by a monotone class argument.
+If the endpoints are already joined off $e$ by an internal path the
+conditional probability is $p$. Given all other edges in any finite box, the conditional probability
+is therefore at least the free one, yielding the lower comparison. The upper comparison with wired boundary follows directly from
+the spin specification. Whenever the endpoints are disconnected even after
+wiring the boundary, one of their two clusters with $e$ closed is
+confined to the interior, and has uniform colour. Otherwise the upper
+bound $p$ suffices. These single-edge bounds imply the stochastic
+comparisons by finite-volume heat-bath coupling.
+
+The limiting bond law is invariant horizontally and has uniform
+insertion tolerance. Pei's uniqueness theorem
+\cite[Theorem 1]{Pei}, in its bond case, gives at most one infinite
+cluster. Domination of the free law gives existence. For convenience
+we recall the argument for this special case in the appendix.
+\end{proof}
+
+\input{fullti}
+\subsection{Selecting an ordered end}
+\begin{proposition}\label{prop:ends}
+Suppose in addition that the variances of the averages of each
+colour indicator over $B_R\times\{z\}$ tend to zero uniformly in
+$z$ under $\nu$. Then there are colours $c_+,c_-$ such that
+\[
+ \operatorname{dist}(m_z(\nu),\mathcal I_{c_\pm})\longrightarrow0
+           \quad\text{as } z\to\pm\infty .
+\]
+At a regular $p$, the respective translated states converge locally
+to the Potts states with constant boundary colours $c_+,c_-$.
+\end{proposition}
+\begin{proof}
+Every translated limit at either end inherits the variance condition.
+By Lemma~\ref{lem:entropy2} it has a unique infinite cluster, and at
+every site the probability to be in that cluster belongs to
+$[\theta_{\rm f},\theta_{\rm w}]$. The proof of
+\eqref{eq:colour} thus forces a single deterministic colour, common
+to all heights in that limit. Compactness and the positive separation
+of the intervals rule out different labels at two consecutive heights
+arbitrarily far out. This proves the assertion on each end.
+At a regular parameter the bond law is determined, as are the infinite
+colour and the independent uniform finite colours. This is exactly the
+constant-boundary Potts law. Hence all subsequential limits at the
+given end agree.
+\end{proof}
+
+\section{A cyclic twist and distinct ordered ends}\label{sec:twist}
+
+We construct a state satisfying Proposition~\ref{prop:ends} with
+distinct colours. The slab selection argument is a modification of
+Jiang and Lang's antiperiodic Ising construction \cite[Section 2]{JL}.
+In place of an involutive spin flip use a cycle with no fixed colour.
+The contrast used below is nonzero in \emph{every} ordered phase,
+including for odd $q$.
+
+\begin{theorem}\label{thm:ends}
+For every integer $q\ge2$, $d\ge4$, $p_c(q,d)<p<1$ and distinct
+colours $a,b'$, there is a horizontally translation-invariant nearest-
+neighbour Potts Gibbs measure $\nu$ with
+\begin{equation}\label{eq:ends}
+ \operatorname{dist}(m_z(\nu),\mathcal I_a)\to0\quad(z\to+\infty),
+ \qquad
+ \operatorname{dist}(m_z(\nu),\mathcal I_{b'})\to0\quad(z\to-\infty).
+\end{equation}
+At regular parameters these are local limits of the full translated
+states to the corresponding constant-boundary phases. In the
+Edwards--Sokal coupling of $\nu$ there are almost surely infinite
+clusters of both colours $a$ and $b'$. The state is not vertically
+translation invariant.
+\end{theorem}
+
+\begin{proof}
+Use heights $I=[-n,n-1]$ and number colours from $0$ to $q-1$ with
+$a=0$. Let $P$ be the cyclic permutation $Pe_j=e_{j+1\bmod q}$.
+On the vertical seam between the top and bottom add the exponent
+$b\one_{\sigma_{x,-n}=\sigma_{x,n-1}+1\bmod q}$ for every column.
+This is still a one-column weight. The shift
+\[
+ (US)_z=S_{z-1}\quad(z>-n),\qquad
+ (US)_{-n}=P S_{n-1}
+\]
+is an orthogonal symmetry of the column interactions and the
+one-column measure at zero field. Thus the horizontal pressure $F$
+is invariant under the transpose of every power of $U$.
+
+Take $w_j=-j$, $0\le j<q$, and let the column field direction $T$
+be $w$ on $z\ge0$ and $Pw$ on $z<0$.
+Then $w-Pw=q e_0-\one$. For this fixed $n$ select differentiability
+points $H_k$ of $F$ with $k H_k\to T$. At each of them take a
+horizontal thermodynamic limit as in Lemma~\ref{lem:infrared};
+next take a subsequential limit as $k\to\infty$. Let $m$ be its
+column mean. Convexity gives
+\[
+ T\cdot(U^l m-m)\le0\qquad(l\in\Z)
+\]
+by using $F((U^l)^\top H_k)=F(H_k)$, multiplying the supporting
+inequality by $k$, and taking the limit. For $1\le j\le n$, the
+choices $l=j,-j$ telescope across the step of $T$, with no seam term.
+They give
+\begin{equation}\label{eq:signed}
+ \sum_{z=-j}^{-1}(q m_z(0)-1)\le0\le
+ \sum_{z=0}^{j-1}(q m_z(0)-1).
+\end{equation}
+Here $m_z(0)$ is the coordinate for colour zero.
+
+Take a further subsequential local limit as $n\to\infty$. The seam
+escapes every fixed window, so the resulting law $\nu$ satisfies the
+usual zero-field DLR equations. It is horizontally invariant.
+The horizontal variance bound in Lemma~\ref{lem:infrared} does not
+depend on $n$, $k$ or the height. It passes to $\nu$ by local
+convergence. So does \eqref{eq:signed} for every fixed $j$.
+By Proposition~\ref{prop:ends}, at each end the vector approaches
+one of the indicated intervals. The contrast $q m_z(0)-1$ on
+$\mathcal I_0$ is at least $(q-1)\theta_{\rm f}$ and on every other
+interval is at most $-\theta_{\rm f}$. Therefore \eqref{eq:signed}
+forces label zero above and a different label below. A permutation
+fixing zero gives the desired lower label.
+
+Finally, the event that there is no infinite cluster of colour $a$
+is horizontally invariant. Its covariance with any single-site
+colour indicator is zero by horizontal averaging and the variance
+bound. If it had positive probability, conditioning on it would give
+probability at most $1/q$ for colour $a$ at each site by uniform
+finite-cluster colouring. This contradicts \eqref{eq:ends} high
+enough above the plane. The argument for $b'$ below is identical.
+\end{proof}
+
+The construction establishes existence with prescribed ordered ends.
+For $q>2$ it does not identify the limits obtained by imposing the
+usual two-colour Dobrushin boundary on boxes, or prove extremality
+of this particular horizontally invariant measure.

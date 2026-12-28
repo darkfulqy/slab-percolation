@@ -1,0 +1,51 @@
+[
+  {
+    "shape": [
+      3,
+      3
+    ],
+    "minimal_cuts": 53,
+    "face_cuts": 8,
+    "failures": 0
+  },
+  {
+    "shape": [
+      4,
+      4
+    ],
+    "minimal_cuts": 627,
+    "face_cuts": 95,
+    "failures": 0
+  },
+  {
+    "shape": [
+      2,
+      2,
+      2
+    ],
+    "minimal_cuts": 63,
+    "face_cuts": 1,
+    "failures": 0
+  },
+  {
+    "shape": [
+      3,
+      3,
+      2
+    ],
+    "minimal_cuts": 13618,
+    "face_cuts": 1,
+    "failures": 0
+  },
+  {
+    "shape": [
+      2,
+      2,
+      2,
+      2
+    ],
+    "minimal_cuts": 10056,
+    "face_cuts": 1,
+    "failures": 0
+  }
+]

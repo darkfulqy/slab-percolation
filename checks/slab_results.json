@@ -1,0 +1,7 @@
+{
+  "graphs": 5,
+  "weighted_tests": 300,
+  "colouring_cross_checks": 20,
+  "configurations": 141312,
+  "failures": 0
+}

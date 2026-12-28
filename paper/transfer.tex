@@ -1,0 +1,198 @@
+\section{From a column penalty to disconnection in three dimensions}
+\label{sec:bridge}
+
+The scale in the preceding argument was logarithmic in the horizontal
+side. To compare pressures on much larger systems we use the following
+observation. A penalty for a large column magnetization is allowed in
+the infrared argument. Its conditional mean over cluster colours is a
+decreasing function of the bonds after taking the negative sign.
+This transfers a lower bound for the second moment to other domains
+without imposing any boundary regularity there.
+
+\subsection{A decreasing bond observable}
+For a segment $W$ of $k$ levels and a horizontal site $x$ define
+\[
+ Y_x(W)=k^{-1}\sum_{z\in W} X_{(x,z)},\qquad
+ B_x(W)=k^{-2}\sum_{z,z'\in W}
+ \one_{(x,z)\conn(x,z')}.
+\]
+Connections in $B_x$ use the graph currently under consideration.
+Put $c_q=1-1/q$ and $\rho=c_q\theta^2$.
+
+\begin{lemma}\label{lem:penalty}
+Let $u=k^{-1/4}$ and let $G$ be a free box with even horizontal
+side $l\in[k^3,3k^3]$ and $3k$ levels. Take the middle $k$ levels
+for $W$. Then, as $k\to\infty$,
+\begin{equation}\label{eq:penalty}
+ \log \E_{\phif_G}\exp\left(-u c_q\sum_x B_x(W)\right)
+ \le -u l^2(\rho-o(1)).
+\end{equation}
+\end{lemma}
+\begin{proof}
+First take a horizontal torus with the same dimensions and let $P(V)$
+be its spin pressure per unit area with column potential $V$.
+Use $V_0=-u|Y_0(W)|^2$, a function of a single column, and let
+$V=V_0+\Delta H\cdot S$ be the perturbation of Proposition~\ref{prop:local-column}
+at scale $m=k$. Its mean colour vector on the middle $k$ levels is
+uniformly $o(1)$ from a common ordered vertex. Jensen's inequality
+therefore gives
+\[
+ \E_V |Y_0(W)|^2\ge |\E_V Y_0(W)|^2\ge\rho-o(1).
+\]
+By convexity at the \emph{perturbed} potential and the sup-norm
+Lipschitz property,
+\[
+ P(V_0)-P(0)\le \E_V V(S_0)+\|V-V_0\|_\infty
+ \le -u(\rho-o(1))+O(k^{-2}).
+\]
+Cutting the horizontal seams changes each pressure by $O(k/l)=o(u)$.
+This proves the corresponding upper bound on the log moment of
+$-u\sum_x |Y_x(W)|^2$ in the free zero-field spin box.
+
+It remains to pass to bonds. Under the \emph{unperturbed} joint law,
+$\E(|Y_x(W)|^2\mid\omega)=c_q B_x(W)$ by independent uniform
+colouring. Conditional Jensen gives
+\[
+ \exp\left(-u c_q\sum_x B_x(W)\right)
+ \le \E\left(\left.\exp\left(-u\sum_x |Y_x(W)|^2\right)
+              \right|\omega\right).
+\]
+This proves \eqref{eq:penalty}.
+\end{proof}
+
+\subsection{Transferring the second moment}
+Now return to the large cylinders with intervals $I_m$ or $J_m$
+from Section~\ref{sec:fvol}, horizontal even side $L\in[m^3,3m^3]$,
+and area $A=L^2$. Choose
+\begin{equation}\label{eq:scales}
+ k=\lceil(\log m)^{3/2}\rceil,\qquad u=k^{-1/4},\qquad
+ h=(\log m)^{-1/2}.
+\end{equation}
+The two important separations are $h/u\asymp(\log m)^{-1/8}$
+and $\log L/k\asymp(\log m)^{-1/2}$. In particular we apply the
+polynomial smallness requirement of Proposition~\ref{prop:local-column}
+only on the auxiliary cylinder of height $3k$.
+Let $Q$ be the joint law at a linear field $H$ with $\|H\|\le3h$.
+In what follows $W$ is any interval of $k$ levels at least $m/3$
+from the ends. The estimates are uniform in $W$.
+
+\begin{lemma}\label{lem:transferred}
+With the preceding notation,
+\[
+ \E_Q B_0(W)\ge\theta^2-o(1),\qquad
+ \E_Q |Y_0(W)|^2\ge\rho-o(1).
+\]
+\end{lemma}
+\begin{proof}
+Under the zero-field bond law $P$ tile the horizontal torus up to
+a negligible fraction of sites by squares of even side
+$l=2\lceil k^3/2\rceil$. Use disjoint boxes above them consisting
+of $W$ and $k$ levels of padding at each end. Deleting all edges
+outside the internal edge sets of these boxes can only decrease
+connectivities. On these internal edges the original free-end
+cylinder dominates the product of the free box laws. Thus the
+decreasing exponential in \eqref{eq:penalty} satisfies
+\[
+ \log \E_P\exp\left(-u c_q\sum_x B_x(W)\right)
+ \le -u A(\rho-o(1)).
+\]
+Here the left side uses full cylinder connections. The uncovered
+columns can be dropped for an upper bound because their contributions
+to the exponent are nonpositive.
+
+Write $Q_{\rm b}$ for the bond marginal. For
+$F=-u c_q\sum_x B_x(W)$ the entropy inequality gives
+\[
+ -u c_q A\E_Q B_0(W)=\E_{Q_{\rm b}}F
+ \le \mathsf H(Q_{\rm b}\mid P)+\log\E_P e^F
+ \le 6h A-uA(\rho-o(1)).
+\]
+Divide by $-uA$ and use \eqref{eq:scales}. This is the first claim.
+
+To recover the spin moment, sample $z,z'$ independently and
+uniformly in $W$. Let $E$ denote connection of the two sampled sites
+in column zero. For fixed $s$ let $D_s$ be the event that each site
+has an open arm to distance $s$ in its own cube. Uniformly in $W$,
+\begin{equation}\label{eq:twoisolated}
+ \limsup_{m\to\infty}Q(D_s)\le
+                 \phi_{p,q}(0\conn\partial\Lambda_s)^2 .
+\end{equation}
+Indeed, take two radius-$R$ windows around the sites for fixed $R>s$.
+The chance of vertical separation at most $2R+1$ is $o(1)$.
+Otherwise apply the disjoint-translate argument of
+Lemma~\ref{lem:entropy} to the union of these two windows.
+The number of horizontal translates is at least $cA/R^2$ regardless
+of the vertical separation. Under the reference law, the upper bound
+with all boundary vertices wired factors into the two wired-box
+probabilities because the boxes share at most the one boundary vertex after
+identification. The entropy error is $O(R\sqrt h)$.
+Take $m\to\infty$, then $R\to\infty$, proving \eqref{eq:twoisolated}.
+
+Except when $|z-z'|\le 2s+1$, connection implies $D_s$.
+Since $Q(E)=\E_Q B_0(W)\ge\theta^2-o(1)$, it follows that
+\[
+ \lim_{s\to\infty}\limsup_{m\to\infty} Q(D_s\setminus E)=0.
+\]
+On $E$ the centred inner product is $c_q$. On $E^c\cap D_s^c$
+at least one of the two distinct clusters is confined to its
+$s$-cube. Conditional on the bonds and the other colours, its colour
+is within $o(1)$ of uniform for fixed $s$ since the field on that
+cluster has norm at most $3h(2s+1)^2$. Thus the mean inner product
+on these configurations is at least $-o(1)$. The remaining exceptional
+term is bounded by $Q(D_s\setminus E)$. Taking the limits in that
+order proves the second claim.
+\end{proof}
+
+\subsection{The logarithmic loss}
+\begin{proposition}\label{prop:log}
+For $d=3$, integer $q\ge2$ and every $p>p_c$ there exist $c,C>0$
+such that, for all sufficiently large $m$ and $L\ge C m\sqrt{\log m}$,
+\begin{equation}\label{eq:logcost}
+ \phif_{R(L,3m),p,q}(\mathcal D(L,m))
+  \le \exp\left(-cL^2/\sqrt{\log m}\right).
+\end{equation}
+\end{proposition}
+\begin{proof}
+Choose a perturbation satisfying \eqref{eq:zeromode} about each
+of the linear target fields below. For these perturbed laws,
+\[
+ \E_Q|Y_0(W)-\E_QY_0(W)|^2
+   \le C(q,b)\log L/k+O(m^{-2})=o(1).
+\]
+To see that the mean lies within $o(1)$ of the simplex of the $v_c$,
+consider a single
+site. Use the fixed-window version of Lemma~\ref{lem:entropy} to
+bound its probability of an arm to $s$, then use near-uniform
+colouring on the complement as in Lemma~\ref{lem:transferred}.
+First send $m\to\infty$, then $s\to\infty$.
+Lemma~\ref{lem:transferred} implies that the squared norm of the mean
+is at least $\rho-o(1)$. Hence the mean is $o(1)$ from a vertex.
+Consecutive windows again differ by at most $2/k$ in mean, so all
+bulk windows in a cylinder have the same label for large $m$.
+
+Replace each unit-layer field in Section~\ref{sec:fvol} by a field
+of total strength one distributed equally over $k$ consecutive
+levels about that mark, using reflected windows on opposite sides.
+The comparison \eqref{eq:factor} holds verbatim: replace the argument
+of $g_h$ by the number of marked sites in the cluster divided by $k$.
+The derivative in the field direction now tests precisely the
+window mean just controlled. Repeat the supporting-plane proof of
+Lemma~\ref{lem:slopes} at finite horizontal side in $[m^3,3m^3]$,
+taking the perturbations at $hU_m,hV_m$ for the upper bounds and
+$h^2 U_m$ for the lower bound, with the new directions. Each
+perturbation has norm $O(m^{-2})=o(h^2)$, and the perturbed fields
+have norm at most $3h$. The two slopes are thus $\alpha+o(1)$
+and at most $\alpha+\gamma+o(1)$ respectively. By \eqref{eq:factor}
+the disconnection cost per unit area on these tori is at least
+$h\theta/2$.
+
+For $s=2L+1\le m^3$ take an even multiple of $s$ in $[m^3,3m^3]$
+and cut as in Section~\ref{sec:area}. The free cost per area is at
+least $h\theta/2-3b(6m+1)/s$. This gives \eqref{eq:logcost} for
+$s\ge C m/h$ by increasing $C$. For larger $s$ place disjoint squares
+of side $\lfloor m^3/2\rfloor$ covering at least a quarter of the area.
+Disconnection implies disconnection in every smaller box and the
+free measure dominates the product of their free laws. Finally,
+as in higher dimensions pass from the full-measure parameter set
+to every $p>p_c$ by monotonicity.
+\end{proof}

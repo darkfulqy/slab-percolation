@@ -1,0 +1,617 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[letterpaper,margin=1.12in,headheight=14pt,headsep=16pt,footskip=26pt]{geometry}
+\usepackage{mathtools,amssymb,amsthm,microtype,booktabs,xcolor}
+\definecolor{ink}{RGB}{15,74,96}
+\usepackage[colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink,pdftitle={Slab percolation for the random-cluster model at integer cluster weights}]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\T}{\mathbb T}
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\conn}{\longleftrightarrow}
+\newcommand{\nc}{\not\longleftrightarrow}
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\etc}{\mathrm{c}}
+\newcommand{\phif}{\phi^{\mathrm f}}
+\newcommand{\phiw}{\phi^{\mathrm w}}
+\newcommand{\supp}{\operatorname{supp}}
+\setlength{\emergencystretch}{1.5em}
+\title[Slab percolation at integer cluster weights]{Slab percolation for the random-cluster model\\ at integer cluster weights}
+\date{AI-generated research draft, 27 December 2026. Unreviewed.}
+\thanks{This text proposes a proof for independent review. Only selected finite
+inequalities have been checked in Lean. The main theorems remain unverified.}
+\begin{document}
+\begin{abstract}
+We propose a proof of equality of the slab and bulk thresholds for
+the nearest-neighbour random-cluster model on $\Z^d$ for every integer
+$q\ge2$ and $d\ge3$. The cost of disconnecting two parallel faces
+under free boundary conditions has exact surface order throughout
+the supercritical regime. We compare the pressure response to two
+weak fields favouring different Potts colours with the sum of their
+separate responses. A relative entropy estimate, applied on disjoint
+horizontal translates of a fixed window, preserves the bulk bond law
+in the interior at regular parameters as the fields vanish. We combine this estimate with an infrared bound to select a common ordered colour in the interior. The
+resulting deficit in pressure controls disconnection by a finite-volume
+cluster-colouring inequality. In dimension three a negative
+quadratic perturbation of the column weight transfers a short-scale
+estimate to longer cylinders. The resulting logarithmic loss can be
+absorbed in a sprinkling argument. We also construct, in dimension at least
+four, Potts Gibbs states with two distinct ordered ends throughout
+the supercritical regime.
+\end{abstract}
+\maketitle
+
+\section{Introduction}
+
+For $q\ge1$, $p\in(0,1)$ and a finite graph $G=(V,E)$, the free
+random-cluster measure assigns to $\omega\subset E$ weight
+\begin{equation}\label{eq:rc}
+    p^{|\omega|}(1-p)^{|E|-|\omega|}q^{k(\omega)},
+\end{equation}
+where isolated vertices count as components. We write $\phif_{G,p,q}$
+for this measure and use $\phiw$ when boundary vertices are identified.
+On $\Z^d$ the free and wired thermodynamic limits have a common
+percolation threshold $p_c=p_c(q,d)$. Put
+\[
+ S(L,N)=\big([-L,L]^{d-2}\times[-N,N]^2\big)\cap\Z^d
+\]
+and define the slab threshold by
+\begin{equation}\label{eq:pchat}
+ \widehat p_c=\inf\left\{p:\exists L\ge1,\
+   \inf_{N\ge1}\min_{x\in S(L,N)}
+   \phif_{S(L,N),p,q}(0\conn x)>0\right\}.
+\end{equation}
+All finite sets are given their induced nearest-neighbour edges unless
+specified otherwise.
+
+\begin{theorem}\label{thm:slab}
+For every integer $q\ge2$ and every $d\ge3$,
+$\widehat p_c(q,d)=p_c(q,d)$.
+\end{theorem}
+
+Grimmett and Marstrand \cite{GM} established slab percolation for
+Bernoulli percolation, and Bodineau \cite{Bod} proved the
+random-cluster result at $q=2$, both for $d\ge3$.
+The question for general $q$ is central to the range of applicability
+of Pisztora's coarse graining \cite{Pis,CP,Sev}.
+For integer $q$, Duminil-Copin and Tassion \cite[Theorem 2]{DT}
+used an infrared estimate to prove convergence of critical points on
+cylindrical quotients with at least three unbounded directions.
+In \eqref{eq:pchat} only two directions grow and the others have free
+boundary. The range of interest in Theorem~\ref{thm:slab} is
+$q\ge3$ integral and $d\ge3$. In particular it answers the
+integer cases of Questions~5 and~6 of \cite{DT}, as explained in
+Corollary~\ref{cor:questions}. We do not prove the corresponding
+assertion for nonintegral cluster weights.
+An immediate consequence is exponential decay in radius for the
+event that the origin belongs to a large finite cluster, throughout
+the supercritical regime (Corollary~\ref{cor:tail}). We also
+obtain exponential local uniqueness in boxes uniformly in exterior
+wirings (Corollary~\ref{cor:local}). Corollary~\ref{cor:geometry}
+gives locality of the wired critical point for arbitrary transitive
+approximants to the standard lattice with nontrivial thresholds.
+
+Write $D=d-1$, $B_L=[-L,L]^D\cap\Z^D$ and
+$R(L,m)=B_L\times[-m,m]$, with integer heights understood.
+Let $\mathcal D(L,m)$ mean that no open path in $R(L,m)$ joins
+$B_L\times\{-m\}$ to $B_L\times\{m\}$.
+
+\begin{theorem}[Free disconnection estimate]\label{thm:cost}
+Let $q\ge2$ be an integer and $d\ge3$. For each $p_c<p<1$
+there are $C,c>0$ such that for all sufficiently large $L$,
+with $m=\lfloor L/2\rfloor$,
+\begin{equation}\label{eq:cost}
+ e^{-CL^{d-1}}\le \phif_{R(L,3m),p,q}(\mathcal D(L,m))
+ \le e^{-cL^{d-1}}.
+\end{equation}
+\end{theorem}
+
+The lower bound follows by closing the $(2L+1)^{d-1}$ bonds of
+a horizontal cut, at conditional cost at least $1-p$ per bond.
+The content is the matching upper bound under free boundary
+conditions with vertical padding only.
+In particular the free surface tension of \cite[(1.1)]{Sev} is
+positive. Theorem~1.3 of that paper relates its threshold to
+$\widehat p_c$. Our route to both theorems will use a weaker
+intermediate estimate. In $d=3$ it takes the form
+\[
+ \phif_{R(L,3m),p,q}(\mathcal D(L,m))\le
+ \exp(-c L^2/\sqrt{\log m}),\qquad L\ge C m\sqrt{\log m}.
+\]
+See Proposition~\ref{prop:log}. The growing aspect ratio and the
+logarithmic loss prevent a direct appeal to the positive-tension
+criterion. Section~\ref{sec:gluing} adapts Severo's sprinkling argument
+to this scale and recovers the full area exponent.
+
+\subsection{Ordered ends}
+A second application concerns interfaces. In
+Theorem~\ref{thm:ends} we construct a horizontally invariant Gibbs
+state with different prescribed ordered colours at its upper and lower
+ends for every $p>p_c$, integer $q\ge2$ and $d\ge4$. The two colours
+have coexisting infinite Edwards--Sokal clusters. At all parameters
+where free and wired bond measures coincide the vertical translates
+converge to the corresponding monochromatic phases. We combine
+a cyclic version of a twisted slab argument \cite{JL} with an
+entropy estimate for recolouring infinite clusters and a recent
+one-directional uniqueness theorem \cite{Pei}. This application is
+independent of Severo's renormalization theorem. For $q=2$ the result
+of Jiang and Lang addresses the prescribed Dobrushin box boundary.
+Our construction selects a Gibbs state and does not require a
+comparison with such a boundary.
+
+\subsection{The pressure comparison}
+Put $b=-\log(1-p)$. The associated Potts model gives a configuration
+$\sigma\in\{1,\ldots,q\}^V$ weight
+$\exp(b\sum_{xy\in E}\one_{\sigma_x=\sigma_y})$.
+Colouring the open clusters of \eqref{eq:rc} independently and
+uniformly gives this measure. Conversely, given the spins, edges of
+equal colour are opened independently with probability $p$ and all
+other edges stay closed \cite{ES}.
+
+Consider a slab of heights $[-3m,3m]$ with free ends, and mark the
+two levels $\pm2m$. A field $h>0$ on a marked level rewards each
+spin of a specified colour by a factor $e^h$. When the central slab
+is disconnected, clusters hitting the two marked levels are disjoint.
+The conditional gain from the two fields is then at least, on average,
+the product of the gains available in the two separate outer slabs.
+This inequality holds even when the two colours differ.
+
+In contrast, in the unrestricted system the two rewards compete.
+For small fields the bond law in every interior window is close to
+the bulk law, at parameters where the free and wired limits agree.
+The reason is that changing fields of small total strength costs
+little relative entropy \emph{per horizontal area}. At any fixed
+height, one may test many disjoint translates of a local conditional
+probability. This upgrades an entropy estimate to a conclusion that
+is uniform in the location of the test, including inside a potential
+transition region. For the spins we apply the infrared bound of
+Fr\"ohlich, Simon and Spencer \cite{FSS} to whole columns, following
+the slab viewpoint in Jiang and Lang \cite{JL}. At differentiability
+points of the pressure, a bulk window can then carry just one of the
+$q$ ordered colours. Adjacent windows cannot choose different colours.
+The discrepancy between the two pressure responses is of first order
+in $h$, which is enough after fixing a sufficiently small positive field.
+
+\subsection{Why dimension three needs a second scale}
+In two horizontal dimensions the infrared bound grows logarithmically
+with the side length. Averaging over a vertical segment longer than
+this logarithm reduces the variance, but now one needs a lower bound
+on its second moment at growing separations. We first obtain such a
+bound at logarithmic distances using a local edge-density estimate
+and an exploration of one of two competing clusters.
+On a smaller auxiliary cylinder we then penalize the squared norm
+of the column average. Conditional Jensen turns the spin estimate
+into an exponential moment of a decreasing bond observable.
+The latter transfers by domain comparison and entropy to the larger
+cylinder. This two-scale step lets the field be much larger than in
+the initial finite-scale estimate. The remaining logarithmic loss
+still allows the covering radius to be $o(\log m/\log\log m)$, which
+is the property used in the sprinkling proof.
+
+\section{The finite-volume comparison}\label{sec:fvol}
+
+Let $\T_L=(\Z/L\Z)^D$, $A=L^D$, with $L$ even and $L\ge4$.
+All cylinders have periodic horizontal and free vertical boundaries.
+For an integer interval $I$ and a field $H\in(\R^q)^I$ put
+\[
+ F_{I,L}(H)=A^{-1}\log\sum_{\sigma}
+ \exp\left(b\sum_{uv}\one_{\sigma_u=\sigma_v}
+      +\sum_{x\in\T_L}\sum_{z\in I} H_z(\sigma_{x,z})\right).
+\]
+For later use, a finite-cylinder pressure per horizontal area has directional
+derivative in a linear field direction equal to the expected
+single-column reward, by horizontal invariance.
+The sum over edges is on $\T_L\times I$. Let $F_I$ be the limit as
+$L\to\infty$ through even integers. For fixed $I$ this is a
+finite-state, finite-range pressure in $D$ dimensions. Its existence
+follows by tiling large boxes by smaller boxes and bounding the
+contribution of cut edges by $b$ per edge. It is convex and
+$1$-Lipschitz in $\|H\|=\sum_z\|H_z\|_\infty$.
+
+For $I_m=[-3m,3m]$ take two different colours $a,b'$.
+Write $e_{z,a}$ for a unit field at height $z$ in colour $a$ and put
+\[
+ V_m=e_{2m,a}+e_{-2m,b'},\qquad
+ U_m=e_{2m,a},\qquad J_m=[m+1,3m].
+\]
+Let $D_{m,L}$ denote disconnection of levels $-m$ and $m$ in this
+cylinder. To see why only edges in $[-m,m]$ matter,
+truncate a crossing at its first visit to $m$ and its last preceding
+visit to $-m$.
+
+\begin{lemma}\label{lem:factor}
+For $h\ge0$, with $\phi$ the zero-field free-end cylinder bond law,
+\begin{align}
+ -A^{-1}\log\phi(D_{m,L})
+ &\ge 2\big(F_{J_m,L}(hU_m)-F_{J_m,L}(0)\big)\notag\\
+ &\qquad -\big(F_{I_m,L}(hV_m)-F_{I_m,L}(0)\big).
+ \label{eq:factor}
+\end{align}
+\end{lemma}
+\begin{proof}
+For one marked level, a cluster containing $k$ marked sites contributes
+$g_h(k)=(e^{hk}+q-1)/q$ to the conditional moment of the reward.
+Gluing clusters only increases the product, since
+\[
+ g_h(k+l)-g_h(k)g_h(l)
+   =\frac{q-1}{q^2}(e^{hk}-1)(e^{hl}-1)\ge0.
+\]
+On $D_{m,L}$ no cluster meets both marked levels. Removing all edges
+except those internal to $J_m$ and $-J_m$ therefore gives a lower
+bound on the conditional moment of the two rewards. It is a product
+of two increasing functions of the respective edge sets.
+Condition on every edge outside their union. The event $D_{m,L}$
+is measurable under this conditioning. The law of the remaining
+edges dominates the product of the two free measures by the
+random-cluster domain Markov property and monotonicity in boundary
+wirings. This remains true if the induced boundary partition wires
+vertices on opposite sides together. Integrating out the bonds and
+using colour and height symmetry gives the lower bound
+\[
+ e^{A(F_{I_m,L}(hV_m)-F_{I_m,L}(0))}
+ \ge\phi(D_{m,L})\, e^{2A(F_{J_m,L}(hU_m)-F_{J_m,L}(0))}.
+\]
+Taking logarithms proves the lemma.
+\end{proof}
+
+\section{Small entropy cost and the interior bond law}\label{sec:entropy}
+
+We say $p$ is regular if $\phif_{p,q}=\phiw_{p,q}$ on $\Z^d$,
+and write $\phi_{p,q}$ for this common law. All but at most countably
+many parameters are regular \cite[Theorem 3.7]{Gr}. In the next lemma
+there is no integrality or transience requirement.
+
+\begin{lemma}\label{lem:entropy}
+Suppose $q\ge1$, $p\in(0,1)$ and $L_j\to\infty$. Let $P_j$ be
+the random-cluster law on $\T_{L_j}\times I_j$ with free ends and
+let $Q_j$ be horizontally translation-invariant bond laws there.
+Assume
+\[
+ \frac{\mathsf H(Q_j\mid P_j)}{L_j^D}\longrightarrow0,
+\]
+where $\mathsf H$ denotes relative entropy. Recenter at any sequence
+of heights $z_j$ whose distances to both ends tend to infinity.
+Every local limit of $Q_j$ lies stochastically between
+$\phif_{p,q}$ and $\phiw_{p,q}$. In particular, for regular $p$
+the recentered laws converge to $\phi_{p,q}$.
+\end{lemma}
+\begin{proof}
+Fix a finite box $W$ about the new origin. One can fit
+$k_j\ge c(W)L_j^D$ disjoint horizontal translates of $W$
+in the cylinder, all at the chosen height. Write $E_i$ for their
+internal edge sets. For an increasing event $B$ on the internal
+edges of $W$ let $B_i$ denote the translated event. For every
+conditioning on $E_1,\ldots,E_{i-1}$ the $P_j$-probability of $B_i$
+lies in the interval
+\[
+ [\phif_{W,p,q}(B),\phiw_{W,p,q}(B)].
+\]
+Indeed this holds after revealing all edges outside $E_i$, hence also
+for any coarser conditioning of this type.
+
+Write $a_j$ for the common $Q_j$-probability of the $B_i$ and $d_j$
+for its distance from the displayed interval. By the chain rule and
+data processing for relative entropy,
+\begin{align*}
+ \mathsf H(Q_j\mid P_j)
+ &\ge \sum_{i=1}^{k_j}\E_{Q_j}\,
+ \mathsf H\left(Q_j(\omega_{E_i}\mid\mathcal F_{i-1})
+             \mid P_j(\omega_{E_i}\mid\mathcal F_{i-1})\right)\\
+ &\ge 2 k_j d_j^2 ,
+\end{align*}
+where $\mathcal F_{i-1}$ records the preceding edge sets.
+The second line follows by testing the event $B_i$, using Pinsker's
+inequality and Jensen's inequality. More generally this proves the finite bound
+\begin{equation}\label{eq:window-error}
+ d_j\le\sqrt{\mathsf H(Q_j\mid P_j)/(2k_j)}.
+\end{equation}
+It also holds for a varying window or a disjoint union of windows,
+whenever the same packing and the indicated conditional bounds
+are available. For fixed $W$ we have $d_j\to0$. For an increasing
+cylinder event first pass to the limit with $W$ fixed, then let
+$W\uparrow\Z^d$. This proves the assertion.
+\end{proof}
+
+For integer $q$, let the field be $H_j$ and draw the bonds given
+the spins by the usual independent rule, even at nonzero field.
+Since the absolute field exponent is at most $L_j^D\|H_j\|$,
+the relative entropy of the joint law with respect to the zero-field
+joint law is at most $2L_j^D\|H_j\|$. The same bound holds for the
+bond marginal by data processing. Thus Lemma~\ref{lem:entropy}
+applies whenever $\|H_j\|\to0$, regardless of the rate of growth
+of $|I_j|$. The normalization by horizontal area is essential here.
+
+\section{Selection of a bulk colour}\label{sec:select}
+
+We need a consequence of the horizontal infrared bound. We include
+the argument to specify both the mode removed by the estimate and the
+order of limits. For a fixed interval $I$, let $S_x$ be the vector
+in $\R^{q|I|}$ whose block at $z$ is the coordinate unit vector
+$e_{\sigma_{x,z}}$. The horizontal exponent equals
+$b\sum_{x\sim y}S_x\cdot S_y$. All vertical edges and fields belong
+to a single common column weight.
+
+\begin{lemma}\label{lem:infrared}
+Suppose $D\ge3$ and $F_I$ is differentiable at $H$.
+Every limit, as the horizontal torus grows, of the Potts cylinder
+measure at $H$ has column mean $\nabla F_I(H)$. For any
+$f:\Z^D\to\R$ of finite support and $v\in\R^{q|I|}$,
+\begin{equation}\label{eq:IR}
+ \Var\left(\sum_x f(x)v\cdot S_x\right)
+ \le \frac{|v|^2}{b}\int_{[-\pi,\pi]^D}
+ \frac{|\widehat f(k)|^2}{2\sum_{j=1}^D(1-\cos k_j)}
+ \frac{dk}{(2\pi)^D}.
+\end{equation}
+In particular the variance for the average of any colour indicator
+in a horizontal box $B_R$ is $o_R(1)$ uniformly in $I,H$ and the
+chosen level.
+\end{lemma}
+\begin{proof}
+Write $\bar S=A^{-1}\sum_x S_x$ on the torus. Differentiability
+implies $\bar S\to\nabla F_I(H)$ in probability. In a fixed
+direction $v$, one can apply the exponential Markov inequality with the
+pressure difference $F_{I,L}(H+tv)-F_{I,L}(H)$ and then use the
+derivative at zero for both signs of $t$. Since $I$ is fixed,
+the convergence also holds in mean square.
+
+Gaussian domination \cite[Theorem 2.1]{FSS} gives, for vector sources
+$u_x$ of sum zero on the torus,
+\[
+ \E\exp\left(\sum_x u_x\cdot S_x\right)
+ \le\exp\left(\frac1{2b}
+   \langle u,(-\Delta_L)^{-1}u\rangle\right).
+\]
+This is the gradient form of the estimate applied to the gradient of
+$(-\Delta_L)^{-1}u$. The column distribution has finite support and is
+identical at all horizontal sites. In particular no symmetry of the
+single-column weight is required. Take
+$u_x=t(f(x)-A^{-1}\sum_y f(y))v$ and differentiate to second order
+at zero. The left-hand random variable in the resulting second-moment
+estimate is $\sum_x f(x)v\cdot(S_x-\bar S)$. The right-hand side is
+$|v|^2/b$ times the Riemann sum in \eqref{eq:IR} with the zero mode
+removed. The contribution from $0<|k|<\epsilon$ is bounded by
+$C_f\epsilon^{D-2}$ uniformly in $L$, by summing over shells.
+This proves \eqref{eq:IR} on letting $L\to\infty$.
+For $f=\one_{B_R}/|B_R|$ its Fourier transform is bounded by one
+and tends to zero almost everywhere. Use dominated convergence.
+\end{proof}
+
+At a regular supercritical parameter put
+\[
+ \theta=\phi_{p,q}(0\conn\infty)>0,\quad
+ \gamma=\frac{1-\theta}{q},\qquad
+ \alpha=\gamma+\theta,\qquad
+ m^a=\gamma\one+\theta e_a\quad(1\le a\le q).
+\]
+These $q$ probability vectors have pairwise sup distance $\theta$.
+We use the word \emph{bulk} for a sequence of levels receding from
+both ends.
+
+\begin{proposition}\label{prop:selection}
+Let $p>p_c$ be regular, $D\ge3$ and $q\ge2$ an integer.
+Suppose $H_j$ are differentiability points of $F_{I_j}$ with
+$\|H_j\|\to0$. For every nonempty interval $K_j\subset I_j$ whose
+distance to the two ends tends to infinity, there is a colour $a_j$
+such that
+\begin{equation}\label{eq:profile}
+ \max_{z\in K_j}
+  \| (\nabla F_{I_j}(H_j))_z-m^{a_j}\|_\infty\longrightarrow0.
+\end{equation}
+\end{proposition}
+\begin{proof}
+Take horizontal thermodynamic limits at each $j$, including the
+bonds. Recenter at any bulk levels $z_j$ and extract a joint local
+limit $\mu$. Its bond marginal is $\phi_{p,q}$ by
+Lemma~\ref{lem:entropy}. Formally choose a diagonal sequence of finite
+horizontal tori approximating the selected thermodynamic limits on
+successively larger windows. The entropy bound is uniform in the
+horizontal volume. Its spin marginal is an ordinary zero-field Gibbs
+measure, by passing the finite-range conditional probabilities to
+the limit. Bonds given spins still follow the independent rule.
+
+In this coupling every finite cluster is uniformly coloured
+independently of the exterior and of the colours of other clusters.
+This follows by conditioning on a prescribed finite component and its
+closed boundary and summing the local joint weights. In the bulk limit
+the bond law has exactly one infinite cluster almost surely by
+ergodicity, supercriticality and uniqueness \cite{Gr,BK}. Denote its
+colour by $C$. For any fixed height $z$, average the indicator of colour
+$a$ over $B_R\times\{z\}$. Its variance tends to zero by
+Lemma~\ref{lem:infrared}, first passing to the local limit at fixed $R$.
+The covariance of this average with $\one_{C=c}$ is identical to the
+single-site covariance by horizontal translation invariance.
+It must therefore vanish. For every $c$ of positive probability,
+at any site $x$ we obtain
+\begin{equation}\label{eq:colour}
+ \mu(\sigma_x=\cdot)-q^{-1}\one
+  =\mu(x\conn\infty\mid C=c)(e_c-q^{-1}\one).
+\end{equation}
+For two different colours the two nonnegative rays on the right
+intersect only at zero. If two colours had positive probability this
+would contradict $\mu(x\conn\infty)=\theta>0$. Hence $C$ is
+deterministic, the same at all heights, and the one-point vector
+is $m^C$.
+
+The bulk levels were arbitrary. A subsequence of offending levels
+would contradict this conclusion, so the distance of each vector on
+$K_j$ to the finite set of $m^a$ tends uniformly to zero. For large
+$j$ the nearest label is unique. If it changed along $K_j$, recenter
+at one of two consecutive levels with different labels. The same
+limit argument gives a common colour on both levels, a contradiction.
+\end{proof}
+
+\section{Pressure slopes and the area estimate}\label{sec:area}
+
+We continue to work at a regular $p>p_c$. In the following joint limits,
+the slab width can tend to infinity at any rate
+as the field tends to zero. There is no assertion of uniform
+differentiability in the number of layers.
+
+\begin{lemma}\label{lem:slopes}
+For $m\to\infty$ and $h\downarrow0$ one has
+\begin{align}
+ \frac{F_{J_m}(hU_m)-F_{J_m}(0)}h &\longrightarrow \alpha,
+ \label{eq:single}\\
+ \limsup\frac{F_{I_m}(hV_m)-F_{I_m}(0)}h
+ &\le\alpha+\gamma .
+ \label{eq:double}
+\end{align}
+\end{lemma}
+\begin{proof}
+Work along any sequence with the stated limits. To upper bound a
+quotient with direction $W=U_m$ or $V_m$, choose a differentiability
+point $H$ within $h^2$ of $hW$ in the specified norm. This is possible
+by finite-dimensional convexity at each fixed $m$. The Lipschitz
+bound and the supporting hyperplane at $H$ give
+\[
+ F(hW)-F(0)\le h\nabla F(H)\cdot W+2h^2.
+\]
+In the outer slab the marked layer is in the bulk, so the derivative
+on the right is at most $\alpha+o(1)$ by
+Proposition~\ref{prop:selection}. In the full slab take
+$K_m=[-2m,2m]$. The two marked layers have the same selected colour
+up to $o(1)$, and the two fields favour different colours. The sum of
+the two selected coordinates is at most $\alpha+\gamma+o(1)$.
+
+For the lower bound in \eqref{eq:single} use a differentiability point
+$H$ within $h^4$ of $h^2 U_m$. At zero field each colour has probability
+$1/q$ by symmetry, so Jensen's inequality gives
+$F(h^2 U_m)\ge F(0)+h^2/q$. Repeating the supporting-plane estimate
+therefore gives $\nabla F(H)\cdot U_m\ge1/q-2h^2$.
+Since $\gamma<1/q$, Proposition~\ref{prop:selection} forces this
+component to be $\alpha+o(1)$. Finally
+\[
+ F(hU_m)-F(0)\ge F(H)-F(0)+\nabla F(H)\cdot(hU_m-H)
+ \ge h\nabla F(H)\cdot U_m-2\|H\|.
+\]
+Divide by $h$ and use $\|H\|=O(h^2)$.
+\end{proof}
+
+\begin{proposition}\label{prop:high}
+For $d\ge4$, integer $q\ge2$ and $p>p_c$ there are $C,c>0$ such
+that $\phif_{R(L,3m),p,q}(\mathcal D(L,m))\le e^{-cL^{d-1}}$
+for all sufficiently large $m$ and all $L\ge C m$.
+\end{proposition}
+\begin{proof}
+The difference between twice \eqref{eq:single} and the quotient
+in \eqref{eq:double} has lower limit at least
+$\alpha-\gamma=\theta>0$. Hence one can fix $h_0>0$ and $m_0$
+so that for all $m\ge m_0$ the infinite-horizontal-volume
+right-hand side of \eqref{eq:factor} at $h=h_0$ is at least
+$\lambda=h_0\theta/2>0$. Otherwise there would be a sequence of
+failures with $h\downarrow0$ and $m\to\infty$.
+For each such fixed $m$ this proves
+\begin{equation}\label{eq:thermo}
+ \liminf_{L\to\infty,\ L\ {\rm even}}
+      -L^{-D}\log \phi(D_{m,L})\ge\lambda.
+\end{equation}
+
+To obtain a finite aspect ratio, fix a side length $s$ and tile the
+horizontal torus of side $ks$, $k$ even, by $k^D$ boxes of side $s$.
+Close every horizontal bond between distinct boxes. There are at most
+$D(6m+1)(ks)^D/s$ such bonds, and each conditional closing probability
+is at least $1-p$. Given these closures the blocks are independent
+with free boundary conditions. Write $d_{s,m}$ for the disconnection
+probability in one such free block of height $6m+1$. Disconnection in
+every block is now sufficient for $D_{m,ks}$, so
+\[
+ \phi(D_{m,ks})\ge (1-p)^{D(6m+1)(ks)^D/s}\,
+                        d_{s,m}^{k^D}.
+\]
+Letting $k$ tend to infinity in \eqref{eq:thermo} gives
+\[
+ -s^{-D}\log d_{s,m}\ge \lambda-bD(6m+1)/s .
+\]
+For $s=2L+1$ the right-hand side is at least $\lambda/2$
+whenever $m\ge m_0$ and $L\ge C m$ for sufficiently large $C$.
+This proves the proposition at regular $p$. For any other $p>p_c$
+choose a regular $p_0\in(p_c,p)$. The event is decreasing in the
+bonds, so the bound at $p_0$ suffices by stochastic monotonicity.
+The case $p=1$ is immediate.
+\end{proof}
+
+\input{three}
+\input{transfer}
+\input{glue}
+\section{Further consequences for slabs and finite clusters}
+\input{corollary}
+\input{locality}
+\input{unique-box}
+\input{ends}
+\section{Scope of the method}
+The two-scale argument uses vertical averages for percolation
+in three dimensions. It does not provide uniform concentration
+for individual levels there and makes no assertion about the
+three-dimensional roughening transition. The integrality assumption is used in
+the distinct colour rewards and in the column representation. The
+relative entropy lemma itself works for arbitrary $q\ge1$. No estimate
+on the rate of convergence of a finite-volume critical point is used.
+The argument does not assume the equality of free and wired measures
+at every supercritical parameter.
+
+\input{uniqueness}
+\begin{thebibliography}{99}
+\bibitem{BT} I. Benjamini and V. Tassion, Homogenization via sprinkling,
+\emph{Ann. Inst. H. Poincar\'e Probab. Statist.} \textbf{53} (2017), 997--1005.
+\bibitem{BE} I. Benjamini and D. Ellis, On the structure of graphs
+which are locally indistinguishable from a lattice, \arxiv{1409.7587}.
+\bibitem{BBCK} M. Biskup, C. Borgs, J. T. Chayes and R. Koteck\'y,
+Gibbs states of graphical representations of the Potts model with
+external fields, \emph{J. Math. Phys.} \textbf{41} (2000), 1170--1210.
+\bibitem{Bod} T. Bodineau, Slab percolation for the Ising model,
+\emph{Probab. Theory Related Fields} \textbf{132} (2005), 83--118.
+\bibitem{BK} R. M. Burton and M. Keane, Density and uniqueness in
+percolation, \emph{Commun. Math. Phys.} \textbf{121} (1989), 501--505.
+\bibitem{CP} R. Cerf and A. Pisztora, Phase coexistence in Ising,
+Potts and percolation models, \emph{Ann. Inst. H. Poincar\'e Probab.
+Statist.} \textbf{37} (2001), 643--724.
+\bibitem{CMT} D. Contreras, S. Martineau and V. Tassion, Locality of
+percolation for graphs with polynomial growth, \arxiv{2205.10253}.
+\bibitem{DG} L. D'Alimonte and L. Gassmann, Uniform analyticity of local
+observables in FK-percolation and analyticity of the Ising spontaneous
+magnetisation, \arxiv{2604.18558}.
+\bibitem{DT} H. Duminil-Copin and V. Tassion, A note on Schramm's
+locality conjecture for random-cluster models, \arxiv{1707.07626}.
+\bibitem{ES} R. G. Edwards and A. D. Sokal, Generalization of the
+Fortuin--Kasteleyn--Swendsen--Wang representation and Monte Carlo
+algorithm, \emph{Phys. Rev. D} \textbf{38} (1988), 2009--2012.
+\bibitem{FSS} J. Fr\"ohlich, B. Simon and T. Spencer,
+\href{https://math.caltech.edu/SimonPapers/65.pdf}{Infrared bounds,
+phase transitions and continuous symmetry breaking},
+\emph{Commun. Math. Phys.} \textbf{50} (1976), 79--95.
+\bibitem{Gr} G. Grimmett, The random-cluster model, \arxiv{math/0205237}.
+\bibitem{GrBook} G. Grimmett, \emph{The Random-Cluster Model},
+Grundlehren der mathematischen Wissenschaften 333, Springer, 2006.
+\bibitem{GM} G. Grimmett and J. M. Marstrand, The supercritical
+phase of percolation is well behaved, \emph{Proc. R. Soc. Lond. A}
+\textbf{430} (1990), 439--457.
+\bibitem{GKPP} T. S. Gunaratnam, D. Krachun, C. Panagiotis, R. Panis and
+F. Severo, Supercritical sharpness for the random cluster representation
+of real-valued spin models, \arxiv{2608.18045}.
+\bibitem{GPPS} T. S. Gunaratnam, C. Panagiotis, R. Panis and F. Severo,
+The supercritical phase of the $\varphi^4$ model is well behaved,
+\arxiv{2501.05353}.
+\bibitem{JL} J. Jiang and S. Lang, No roughening transition for the
+Ising model on $\Z^d$ with $d\ge4$, \arxiv{2611.27805}.
+\bibitem{MT} S. Martineau and V. Tassion, Locality of percolation for
+abelian Cayley graphs, \arxiv{1312.1946}.
+\bibitem{Pei} Y. R. Pei, Uniqueness of the infinite cluster without
+invariance in one direction, manuscript, 24 December 2026,
+\href{https://doi.org/10.5281/zenodo.25604335}{Zenodo 25604335}.
+\bibitem{Pis} A. Pisztora, Surface order large deviations for Ising,
+Potts and percolation models, \emph{Probab. Theory Related Fields}
+\textbf{104} (1996), 427--466.
+\bibitem{Sev} F. Severo, Slab percolation for the Ising model revisited,
+\emph{Electron. Commun. Probab.} \textbf{29} (2024), article 22,
+\arxiv{2312.06831}, version 2.
+\end{thebibliography}
+\end{document}
